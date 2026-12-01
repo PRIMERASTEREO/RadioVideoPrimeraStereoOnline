@@ -14,7 +14,7 @@
     <meta name="apple-mobile-web-app-title" content="Primera Stereo">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="icon" href="https://primerastereoradiovideoonline.netlify.app/portada2.jpg">
-    <link rel="icon" type="image/png" href="https://primerastereo.netlify.app/favicon.png" sizes="512x512">
+    <link rel="icon" type="image/png" href="https://primerastereoradiovideoonline.netlify.app/portada2.jpg" sizes="512x512">
     <link rel="icon" href="https://primerastereoradiovideoonline.netlify.app/portada2.jpg" sizes="192x192" />
     <link rel="icon" href="https://primerastereoradiovideoonline.netlify.app/portada2.jpg" sizes="32x32" /> 
     <link rel="icon" href="https://primerastereoradiovideoonline.netlify.app/portada2.jpg" sizes="16x16" />    
@@ -185,7 +185,7 @@
 
         window.handleiTunesResponse = function(data) {
             const albumArtBg = document.getElementById('album-art-bg');
-            const defaultLogoUrl = 'https://primera-stereo.netlify.app/11.png';
+            const defaultLogoUrl = 'https://primerastereoradiovideoonline.netlify.app/portada2.jpg';
             if (data && data.results && data.results.length > 0) {
                 let highResArt = data.results[0].artworkUrl100.replace('100x100bb.jpg', '600x600bb.jpg');
                 albumArtBg.style.backgroundImage = `url('${highResArt}')`;
