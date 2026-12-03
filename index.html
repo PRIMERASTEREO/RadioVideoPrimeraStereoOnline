@@ -26,7 +26,7 @@
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         html, body { width: 100% !important; height: 100vh !important; height: 100dvh !important; overflow: hidden !important; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #0b0c10; color: #ffffff; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-        .app-container { position: relative !important; width: 100% !important; height: 100vh !important; height: 100dvh !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; align-items: center !important; background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('https://primera-stereo.netlify.app/PSRO5-5.png') no-repeat center center !important; background-size: cover !important; background-attachment: fixed !important; padding: env(safe-area-inset-top, 20px) 20px env(safe-area-inset-bottom, 20px) 20px !important; text-align: center !important; box-sizing: border-box !important; }
+        .app-container { position: relative !important; width: 100% !important; height: 100vh !important; height: 100dvh !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; align-items: center !important; background: linear-gradient(rgba(0, 0, 0, 0.70), rgba(0, 0, 0, 0.70)), url('https://primera-stereo.netlify.app/PSRO5-5.png') no-repeat center center !important; background-size: cover !important; background-attachment: fixed !important; padding: env(safe-area-inset-top, 20px) 20px env(safe-area-inset-bottom, 20px) 20px !important; text-align: center !important; box-sizing: border-box !important; }
 
         
         .controls-hidden { opacity: 0 !important; pointer-events: none !important; }
@@ -186,17 +186,6 @@
             setInterval(updateBanners, 10000);
         }
 
-        window.handleiTunesResponse = function(data) {
-            const albumArtBg = document.getElementById('album-art-bg');
-            const defaultLogoUrl = 'https://primerastereoradiovideoonline.netlify.app/portada3.png';
-            if (data && data.results && data.results.length > 0) {
-                let highResArt = data.results[0].artworkUrl100.replace('100x100bb.jpg', '600x600bb.jpg');
-                albumArtBg.style.backgroundImage = `url('${highResArt}')`;
-            } else { albumArtBg.style.backgroundImage = `url('${defaultLogoUrl}')`; }
-            const oldScript = document.getElementById('itunes-jsonp');
-            if (oldScript) oldScript.remove();
-        };
-
         document.addEventListener('DOMContentLoaded', function() {
             const audioPlayer = new Audio();
             const playBtn = document.getElementById('play-btn');
@@ -230,7 +219,9 @@
             let currentKeyIndex = 0; 
             
             let ytPlayer = null, isPlayerReady = false, currentArtistGlobal = "", currentTrackGlobal = "", isPlaying = false, metadataInterval = null, visualizerInterval = null;
-            let estaBuscandoVideo = false; 
+            let estaBuscandoVideo = false;
+            let activeCacheKey = "";
+            let artSearchToken = 0;
             
             audioPlayer.src = streamUrl;
             audioPlayer.volume = volumeSlider.value;
@@ -249,8 +240,12 @@
                         'onReady': function(event) { event.target.mute(); isPlayerReady = true; if (currentTrackGlobal && currentArtistGlobal) { searchAndPlayVideo(currentTrackGlobal, currentArtistGlobal); } },
                         'onError': function(event) { 
                             console.warn("⚠️ Error detectado en el reproductor de YouTube.");
-                            isPlayerReady = true; 
-                            fallbackToArtMode(); 
+                            isPlayerReady = true;
+                            if (activeCacheKey) {
+                                localStorage.removeItem(`yt_${activeCacheKey}`);
+                                activeCacheKey = "";
+                            }
+                            fallbackToArtMode(currentTrackGlobal, currentArtistGlobal); 
                         }
                     }
                 });
@@ -285,15 +280,153 @@
             }
             function stopVisualizer() { clearInterval(visualizerInterval); bars.forEach(bar => bar.style.height = '5px'); }
 
-            function getAlbumArt(track, artist) {
-                const query = `${artist} ${track}`;
-                const oldScript = document.getElementById('itunes-jsonp');
-                if (oldScript) oldScript.remove();
-                const script = document.createElement('script');
-                script.id = 'itunes-jsonp';
-                script.src = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&limit=1&callback=handleiTunesResponse`;
-                script.onerror = function() { albumArtBg.style.backgroundImage = `url('${defaultLogoUrl}')`; };
-                document.body.appendChild(script);
+            function normalizeText(str) {
+                return (str || "")
+                    .toLowerCase()
+                    .normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "")
+                    .replace(/\(.*?\)|\[.*?\]/g, "")
+                    .replace(/[^a-z0-9\s]/g, " ")
+                    .replace(/\s+/g, " ")
+                    .trim();
+            }
+
+            function artistMatches(expectedArtist, candidateArtist) {
+                const exp = normalizeText(expectedArtist);
+                const cand = normalizeText(candidateArtist);
+                if (!exp || !cand) return false;
+                if (cand.includes(exp) || exp.includes(cand)) return true;
+                const expWords = exp.split(" ").filter(w => w.length > 2);
+                return expWords.some(w => cand.includes(w));
+            }
+
+            function jsonpRequest(url, callbackParamName) {
+                return new Promise((resolve, reject) => {
+                    const cbName = "ps_jsonp_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+                    const script = document.createElement('script');
+                    let finished = false;
+
+                    const cleanup = () => {
+                        if (script.parentNode) script.parentNode.removeChild(script);
+                        try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+                    };
+
+                    const timer = setTimeout(() => {
+                        if (finished) return;
+                        finished = true;
+                        cleanup();
+                        reject(new Error("Timeout JSONP"));
+                    }, 5000);
+
+                    window[cbName] = function(data) {
+                        if (finished) return;
+                        finished = true;
+                        clearTimeout(timer);
+                        cleanup();
+                        resolve(data);
+                    };
+
+                    script.onerror = function() {
+                        if (finished) return;
+                        finished = true;
+                        clearTimeout(timer);
+                        cleanup();
+                        reject(new Error("Error JSONP"));
+                    };
+
+                    const sep = url.includes('?') ? '&' : '?';
+                    script.src = `${url}${sep}${callbackParamName}=${cbName}`;
+                    document.body.appendChild(script);
+                });
+            }
+
+            function applyArtUrl(url, token) {
+                return new Promise((resolve) => {
+                    if (!url || token !== artSearchToken) { resolve(false); return; }
+                    const tester = new Image();
+                    tester.onload = function() {
+                        if (token !== artSearchToken) { resolve(false); return; }
+                        albumArtBg.style.backgroundImage = `url('${url}')`;
+                        resolve(true);
+                    };
+                    tester.onerror = function() { resolve(false); };
+                    tester.src = url;
+                });
+            }
+
+            async function getAlbumArtCascade(track, artist) {
+                const token = ++artSearchToken;
+                albumArtBg.style.backgroundImage = `url('${defaultLogoUrl}')`;
+
+                const cleanTrack = (track || "").replace(/\(.*?\)/g, "").replace(/\[.*?\]/g, "").trim();
+                const cleanArtist = (artist || "").replace(/\(.*?\)/g, "").replace(/\[.*?\]/g, "").trim();
+                if (!cleanTrack || !cleanArtist || cleanArtist.toUpperCase().includes("PRIMERA STEREO")) {
+                    return;
+                }
+
+                // Fuente 1: iTunes (canción exacta con verificación de artista)
+                try {
+                    const itunesSongUrl = `https://itunes.apple.com/search?term=${encodeURIComponent(cleanArtist + " " + cleanTrack)}&media=music&entity=song&limit=5`;
+                    const dataSong = await jsonpRequest(itunesSongUrl, "callback");
+                    if (token !== artSearchToken) return;
+                    if (dataSong && Array.isArray(dataSong.results)) {
+                        const match = dataSong.results.find(r => r.artworkUrl100 && artistMatches(cleanArtist, r.artistName)) || dataSong.results.find(r => r.artworkUrl100);
+                        if (match) {
+                            const artUrl = match.artworkUrl100.replace('100x100bb.jpg', '600x600bb.jpg');
+                            if (await applyArtUrl(artUrl, token)) return;
+                        }
+                    }
+                } catch (e) {}
+
+                if (token !== artSearchToken) return;
+
+                // Fuente 2: iTunes (búsqueda por álbum/artista si la canción exacta no aparece)
+                try {
+                    const itunesAlbumUrl = `https://itunes.apple.com/search?term=${encodeURIComponent(cleanArtist + " " + cleanTrack)}&media=music&entity=album&limit=5`;
+                    const dataAlbum = await jsonpRequest(itunesAlbumUrl, "callback");
+                    if (token !== artSearchToken) return;
+                    if (dataAlbum && Array.isArray(dataAlbum.results)) {
+                        const matchAlbum = dataAlbum.results.find(r => r.artworkUrl100 && artistMatches(cleanArtist, r.artistName));
+                        if (matchAlbum) {
+                            const artUrl = matchAlbum.artworkUrl100.replace('100x100bb.jpg', '600x600bb.jpg');
+                            if (await applyArtUrl(artUrl, token)) return;
+                        }
+                    }
+                } catch (e) {}
+
+                if (token !== artSearchToken) return;
+
+                // Fuente 3: Deezer API pública (JSONP)
+                try {
+                    const dzQuery = `artist:"${cleanArtist}" track:"${cleanTrack}"`;
+                    const dzUrl = `https://api.deezer.com/search?q=${encodeURIComponent(dzQuery)}&limit=5&output=jsonp`;
+                    const dzData = await jsonpRequest(dzUrl, "callback");
+                    if (token !== artSearchToken) return;
+                    if (dzData && Array.isArray(dzData.data) && dzData.data.length > 0) {
+                        const dzMatch = dzData.data.find(item => item.album && (item.album.cover_xl || item.album.cover_big) && item.artist && artistMatches(cleanArtist, item.artist.name)) || dzData.data[0];
+                        const dzCover = dzMatch && dzMatch.album ? (dzMatch.album.cover_xl || dzMatch.album.cover_big || dzMatch.album.cover_medium) : "";
+                        if (await applyArtUrl(dzCover, token)) return;
+                    }
+                } catch (e) {}
+
+                if (token !== artSearchToken) return;
+
+                // Fuente 4: Deezer búsqueda abierta (artista + tema sin comillas estrictas)
+                try {
+                    const dzOpenUrl = `https://api.deezer.com/search?q=${encodeURIComponent(cleanArtist + " " + cleanTrack)}&limit=5&output=jsonp`;
+                    const dzOpenData = await jsonpRequest(dzOpenUrl, "callback");
+                    if (token !== artSearchToken) return;
+                    if (dzOpenData && Array.isArray(dzOpenData.data) && dzOpenData.data.length > 0) {
+                        const dzOpenMatch = dzOpenData.data.find(item => item.album && (item.album.cover_xl || item.album.cover_big) && item.artist && artistMatches(cleanArtist, item.artist.name));
+                        const dzOpenCover = dzOpenMatch && dzOpenMatch.album ? (dzOpenMatch.album.cover_xl || dzOpenMatch.album.cover_big || dzOpenMatch.album.cover_medium) : "";
+                        if (await applyArtUrl(dzOpenCover, token)) return;
+                    }
+                } catch (e) {}
+
+                // Última opción: Logo por defecto de la radio
+                if (token === artSearchToken) {
+                    albumArtBg.style.backgroundImage = `url('${defaultLogoUrl}')`;
+                }
             }
 
             async function searchAndPlayVideo(track, artist) {
@@ -301,9 +434,12 @@
                 const artistUpper = artist.toUpperCase();
 
                 if (trackUpper.includes("PRIMERA STEREO") || artistUpper.includes("PRIMERA STEREO") || trackUpper.includes("JINGLE")) {
+                    artSearchToken++;
                     if (ytPlayer && ytPlayer.stopVideo) { try { ytPlayer.stopVideo(); } catch(e){} }
                     albumArtBg.style.backgroundImage = `url('${defaultLogoUrl}')`;
                     playerCard.classList.remove('video-mode');
+                    playerCard.classList.add('art-mode');
+                    hoverControl.classList.remove('controls-hidden');
                     return;
                 }
 
@@ -313,77 +449,107 @@
                 let cleanTrack = track.replace(/\(.*?\)/g, "").replace(/\[.*?\]/g, "").trim();
                 const videoQuery = `${artist} ${cleanTrack} "Official Video"`;
                 
-                getAlbumArt(cleanTrack, artist);
-                
-                // 🚀 CORRECCIÓN CRÍTICA: La verificación de caché pasa arriba del todo para evitar retrasos
+                // 1ERO: Buscar VIDEO OFICIAL (caché local o YouTube API)
                 const cacheKey = btoa(unescape(encodeURIComponent(videoQuery))); 
+                activeCacheKey = cacheKey;
                 const cachedVideoId = localStorage.getItem(`yt_${cacheKey}`);
                 
                 if (cachedVideoId) {
                     console.log("Video recuperado del caché local (0 cuota consumida):", cachedVideoId);
-                    executeVideoLoad(cachedVideoId);
+                    executeVideoLoad(cachedVideoId, track, artist);
                     estaBuscandoVideo = false; 
                     return;
                 }
 
-                // Si no está en caché, entonces sí procedemos con las peticiones externas ordenadamente
-                console.log("🔍 Canción nueva. Buscando en YouTube con Llave Índice: " + currentKeyIndex + " (Proyecto " + (currentKeyIndex + 1) + ")");
+                console.log("🔍 Canción nueva. Buscando Video Oficial en YouTube con Llave Índice: " + currentKeyIndex + " (Proyecto " + (currentKeyIndex + 1) + ")");
                 
                 while (currentKeyIndex < YOUTUBE_API_KEYS.length) {
                     const activeKey = YOUTUBE_API_KEYS[currentKeyIndex];
                     try {
-                        const searchUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=5&q=${encodeURIComponent(videoQuery)}&type=video&key=${activeKey}`;
+                        const searchUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=8&q=${encodeURIComponent(videoQuery)}&type=video&videoEmbeddable=true&key=${activeKey}`;
                         const response = await fetch(searchUrl);
                         
                         if (response.status === 403 || response.status === 429) {
                             console.warn(`⚠️ Llave Proyecto ${currentKeyIndex + 1} agotada. Rotando...`);
                             currentKeyIndex++;
-                            continue; // Salta inmediatamente a evaluar la siguiente llave en la lista
+                            continue;
                         }
 
                         const data = await response.json();
-                        const validVideo = data.items.find(item => {
+                        const items = Array.isArray(data.items) ? data.items : [];
+
+                        const validVideos = items.filter(item => {
                             const title = item.snippet.title.toUpperCase();
-                            return !title.includes("COVER") && !title.includes("KARAOKE") && !title.includes("LYRICS") && !title.includes("LYRIC") && !title.includes("REACCION") && !title.includes("REACCIÓN");
+                            const isBlockedType = title.includes("COVER") ||
+                                title.includes("KARAOKE") ||
+                                title.includes("LYRICS") ||
+                                title.includes("LYRIC") ||
+                                title.includes("LETRA") ||
+                                title.includes("REACCION") ||
+                                title.includes("REACCIÓN") ||
+                                title.includes("REACTION") ||
+                                title.includes("TUTORIAL") ||
+                                title.includes("INSTRUMENTAL") ||
+                                title.includes("LIVE") ||
+                                title.includes("EN VIVO");
+                            const hasOfficialTag = title.includes("OFFICIAL VIDEO") ||
+                                title.includes("VIDEO OFICIAL") ||
+                                title.includes("OFFICIAL MUSIC VIDEO") ||
+                                title.includes("M/V") ||
+                                title.includes("MV");
+                            return !isBlockedType && hasOfficialTag;
                         });
+
+                        const validVideo = validVideos[0];
 
                         if (validVideo) {
                             localStorage.setItem(`yt_${cacheKey}`, validVideo.id.videoId);
-                            executeVideoLoad(validVideo.id.videoId);
+                            executeVideoLoad(validVideo.id.videoId, track, artist);
                             estaBuscandoVideo = false; 
                             return; 
                         } else {
-                            fallbackToArtMode();
+                            // 2DO y 3ERO: Si no hay video oficial, buscar carátula y si falla, logo por defecto
+                            fallbackToArtMode(track, artist);
                             estaBuscandoVideo = false;
                             return;
                         }
                     } catch (error) { 
-                        fallbackToArtMode(); 
+                        fallbackToArtMode(track, artist); 
                         estaBuscandoVideo = false;
                         return;
                     }
                 }
                 
                 console.error("Todas las API Keys del rotador se han agotado.");
-                fallbackToArtMode();
+                fallbackToArtMode(track, artist);
                 estaBuscandoVideo = false; 
             }
 
-            function fallbackToArtMode() {
+            function fallbackToArtMode(track, artist) {
                 playerCard.classList.remove('video-mode');
                 playerCard.classList.add('art-mode');
                 hoverControl.classList.remove('controls-hidden');
+                if (track && artist) {
+                    getAlbumArtCascade(track, artist);
+                } else {
+                    albumArtBg.style.backgroundImage = `url('${defaultLogoUrl}')`;
+                }
             }
 
-            function executeVideoLoad(videoId) {
-                if (!isPlayerReady || !ytPlayer) return;
+            function executeVideoLoad(videoId, track, artist) {
+                if (!isPlayerReady || !ytPlayer) {
+                    fallbackToArtMode(track, artist);
+                    return;
+                }
                 try {
                     ytPlayer.loadVideoById({ videoId: videoId, startSeconds: 0 });
                     try { ytPlayer.mute(); } catch(e){}
                     playerCard.classList.remove('art-mode');
                     playerCard.classList.add('video-mode');
                     hoverControl.classList.add('controls-hidden'); 
-                } catch (err) { fallbackToArtMode(); }
+                } catch (err) {
+                    fallbackToArtMode(track, artist);
+                }
             }
             
             async function updateMetadata() {
@@ -400,7 +566,10 @@
                             if (ytPlayer && ytPlayer.stopVideo) {
                                 try { ytPlayer.stopVideo(); } catch(e){}
                             }
-                            fallbackToArtMode(); 
+                            playerCard.classList.remove('video-mode');
+                            playerCard.classList.add('art-mode');
+                            hoverControl.classList.remove('controls-hidden');
+                            albumArtBg.style.backgroundImage = `url('${defaultLogoUrl}')`;
                             searchAndPlayVideo(currentTrack, currentArtist);
                         }
                     }
