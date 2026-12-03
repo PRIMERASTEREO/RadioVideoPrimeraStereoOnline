@@ -13,12 +13,12 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Primera Stereo">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="icon" href="https://primerastereoradiovideoonline.netlify.app/portada3.jpg">
-    <link rel="icon" type="image/png" href="https://primerastereoradiovideoonline.netlify.app/portada3.jpg" sizes="512x512">
-    <link rel="icon" href="https://primerastereoradiovideoonline.netlify.app/portada3.jpg" sizes="192x192" />
-    <link rel="icon" href="https://primerastereoradiovideoonline.netlify.app/portada3.jpg" sizes="32x32" /> 
-    <link rel="icon" href="https://primerastereoradiovideoonline.netlify.app/portada3.jpg" sizes="16x16" />    
-    <link rel="apple-touch-icon" href="https://primerastereoradiovideoonline.netlify.app/portada3.jpg" />
+    <link rel="icon" href="https://primerastereoradiovideoonline.netlify.app/portada3.png">
+    <link rel="icon" type="image/png" href="https://primerastereoradiovideoonline.netlify.app/portada3.png" sizes="512x512">
+    <link rel="icon" href="https://primerastereoradiovideoonline.netlify.app/portada3.png" sizes="192x192" />
+    <link rel="icon" href="https://primerastereoradiovideoonline.netlify.app/portada3.png" sizes="32x32" /> 
+    <link rel="icon" href="https://primerastereoradiovideoonline.netlify.app/portada3.png" sizes="16x16" />    
+    <link rel="apple-touch-icon" href="https://primerastereoradiovideoonline.netlify.app/portada3.png" />
 
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -185,7 +185,7 @@
 
         window.handleiTunesResponse = function(data) {
             const albumArtBg = document.getElementById('album-art-bg');
-            const defaultLogoUrl = 'https://primerastereoradiovideoonline.netlify.app/portada.jpg';
+            const defaultLogoUrl = 'https://primerastereoradiovideoonline.netlify.app/portada3.png';
             if (data && data.results && data.results.length > 0) {
                 let highResArt = data.results[0].artworkUrl100.replace('100x100bb.jpg', '600x600bb.jpg');
                 albumArtBg.style.backgroundImage = `url('${highResArt}')`;
@@ -206,7 +206,7 @@
             const hoverControl = document.getElementById('hover-control');
             const streamUrl = 'https://primerastereo.stream.laut.fm/primerastereo';
             const metadataApiUrl = 'https://api.laut.fm/station/primerastereo/current_song';
-            const defaultLogoUrl = 'https://primerastereoradiovideoonline.netlify.app/portada3.jpg'; 
+            const defaultLogoUrl = 'https://primerastereoradiovideoonline.netlify.app/portada3.png'; 
             
             const YOUTUBE_API_KEYS = [
                 "AIzaSyBg2xTKCbe0ZTZzisnDFyb-c_Hw4J0kIv0", // Llave Proyecto 1(Actual)                
