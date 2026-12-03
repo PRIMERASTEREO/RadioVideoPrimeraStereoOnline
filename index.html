@@ -9,7 +9,7 @@
      like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=de2d202b-8287-4e22-9488-62cf36bbef11
      Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>:::PRIMERA STEREO 📻 RADIO VIDEO ONLINE:::</title>
+    <title>🎵 PRIMERA STEREO 📻 RADIO VIDEO ONLINE 🎵</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0b0c10">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -300,6 +300,18 @@
                 return expWords.some(w => cand.includes(w));
             }
 
+            function trackMatches(expectedTrack, candidateTrack) {
+                const exp = normalizeText(expectedTrack);
+                const cand = normalizeText(candidateTrack);
+                if (!exp) return true;
+                if (!cand) return false;
+                if (cand.includes(exp) || exp.includes(cand)) return true;
+                const expWords = exp.split(" ").filter(w => w.length > 2 && w !== "mix");
+                if (expWords.length === 0) return true;
+                const matchedWords = expWords.filter(w => cand.includes(w));
+                return matchedWords.length >= Math.min(2, expWords.length);
+            }
+
             function jsonpRequest(url, callbackParamName) {
                 return new Promise((resolve, reject) => {
                     const cbName = "ps_jsonp_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
@@ -364,13 +376,13 @@
                     return;
                 }
 
-                // Fuente 1: iTunes (canción exacta con verificación de artista)
+                // Fuente 1: iTunes (canción exacta con verificación de artista y título)
                 try {
                     const itunesSongUrl = `https://itunes.apple.com/search?term=${encodeURIComponent(cleanArtist + " " + cleanTrack)}&media=music&entity=song&limit=5`;
                     const dataSong = await jsonpRequest(itunesSongUrl, "callback");
                     if (token !== artSearchToken) return;
                     if (dataSong && Array.isArray(dataSong.results)) {
-                        const match = dataSong.results.find(r => r.artworkUrl100 && artistMatches(cleanArtist, r.artistName)) || dataSong.results.find(r => r.artworkUrl100);
+                        const match = dataSong.results.find(r => r.artworkUrl100 && artistMatches(cleanArtist, r.artistName) && trackMatches(cleanTrack, r.trackName));
                         if (match) {
                             const artUrl = match.artworkUrl100.replace('100x100bb.jpg', '600x600bb.jpg');
                             if (await applyArtUrl(artUrl, token)) return;
@@ -386,7 +398,7 @@
                     const dataAlbum = await jsonpRequest(itunesAlbumUrl, "callback");
                     if (token !== artSearchToken) return;
                     if (dataAlbum && Array.isArray(dataAlbum.results)) {
-                        const matchAlbum = dataAlbum.results.find(r => r.artworkUrl100 && artistMatches(cleanArtist, r.artistName));
+                        const matchAlbum = dataAlbum.results.find(r => r.artworkUrl100 && artistMatches(cleanArtist, r.artistName) && trackMatches(cleanTrack, r.collectionName));
                         if (matchAlbum) {
                             const artUrl = matchAlbum.artworkUrl100.replace('100x100bb.jpg', '600x600bb.jpg');
                             if (await applyArtUrl(artUrl, token)) return;
@@ -396,14 +408,14 @@
 
                 if (token !== artSearchToken) return;
 
-                // Fuente 3: Deezer API pública (JSONP)
+                // Fuente 3: Deezer API pública (JSONP con verificación de artista y título)
                 try {
                     const dzQuery = `artist:"${cleanArtist}" track:"${cleanTrack}"`;
                     const dzUrl = `https://api.deezer.com/search?q=${encodeURIComponent(dzQuery)}&limit=5&output=jsonp`;
                     const dzData = await jsonpRequest(dzUrl, "callback");
                     if (token !== artSearchToken) return;
                     if (dzData && Array.isArray(dzData.data) && dzData.data.length > 0) {
-                        const dzMatch = dzData.data.find(item => item.album && (item.album.cover_xl || item.album.cover_big) && item.artist && artistMatches(cleanArtist, item.artist.name)) || dzData.data[0];
+                        const dzMatch = dzData.data.find(item => item.album && (item.album.cover_xl || item.album.cover_big) && item.artist && artistMatches(cleanArtist, item.artist.name) && trackMatches(cleanTrack, item.title));
                         const dzCover = dzMatch && dzMatch.album ? (dzMatch.album.cover_xl || dzMatch.album.cover_big || dzMatch.album.cover_medium) : "";
                         if (await applyArtUrl(dzCover, token)) return;
                     }
@@ -411,13 +423,13 @@
 
                 if (token !== artSearchToken) return;
 
-                // Fuente 4: Deezer búsqueda abierta (artista + tema sin comillas estrictas)
+                // Fuente 4: Deezer búsqueda abierta (artista + tema con verificación de coincidencia)
                 try {
                     const dzOpenUrl = `https://api.deezer.com/search?q=${encodeURIComponent(cleanArtist + " " + cleanTrack)}&limit=5&output=jsonp`;
                     const dzOpenData = await jsonpRequest(dzOpenUrl, "callback");
                     if (token !== artSearchToken) return;
                     if (dzOpenData && Array.isArray(dzOpenData.data) && dzOpenData.data.length > 0) {
-                        const dzOpenMatch = dzOpenData.data.find(item => item.album && (item.album.cover_xl || item.album.cover_big) && item.artist && artistMatches(cleanArtist, item.artist.name));
+                        const dzOpenMatch = dzOpenData.data.find(item => item.album && (item.album.cover_xl || item.album.cover_big) && item.artist && artistMatches(cleanArtist, item.artist.name) && trackMatches(cleanTrack, item.title));
                         const dzOpenCover = dzOpenMatch && dzOpenMatch.album ? (dzOpenMatch.album.cover_xl || dzOpenMatch.album.cover_big || dzOpenMatch.album.cover_medium) : "";
                         if (await applyArtUrl(dzOpenCover, token)) return;
                     }
