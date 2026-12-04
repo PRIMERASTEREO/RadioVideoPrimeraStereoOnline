@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <!-- Build v8 - Primera Stereo -->
+    <!-- Build v9 - Primera Stereo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>🎵 PRIMERA STEREO 📻 RADIO VIDEO ONLINE 🎵</title>
+    <title>📻PRIMERA STEREO RADIO VIDEO ONLINE📻</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0b0c10">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -81,9 +81,8 @@
         .metadata-artist { color: #fc7f03 !important; font-weight: bold; }
         .metadata-separator { color: #ffffff !important; margin: 0 6px; }
         .metadata-track { color: #00d4ff !important; font-weight: bold; }
-        .marquee-container { flex: 1; overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; height: 20px; }
-        .marquee-text { display: inline-block; white-space: nowrap; line-height: 20px; }
-        .marquee-text.scrolling { position: absolute; left: 0; animation: marqueeEffect 14s linear infinite; }
+        .marquee-container { flex: 1; overflow: hidden; position: relative; display: flex; align-items: center; height: 20px; }
+        .marquee-text { display: inline-block; white-space: nowrap; position: absolute; animation: marqueeEffect 14s linear infinite; line-height: 20px; }
         @keyframes marqueeEffect { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
         .footer-section { z-index: 10; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 2px; margin-bottom: 5px; flex-shrink: 0; }
         .social-title { font-size: 8pt; color: #00d4ff !important; font-weight: bold; }
@@ -129,7 +128,7 @@
 
         <div class="status-badge" id="status">
             <i class="fas fa-broadcast-tower" id="status-icon"></i>
-            <div class="marquee-container" id="marquee-container"><span class="marquee-text" id="status-text">Sincronizando señal en vivo...</span></div>
+            <div class="marquee-container"><span class="marquee-text" id="status-text">Sincronizando señal en vivo...</span></div>
         </div>
 
         <div class="footer-section">
@@ -168,7 +167,7 @@
 
     <script>
         const banners = [
-            { img: "https://primerastereoradiovideoonline.netlify.app/El%20Arca%20Grill.png", link: "https://instagram.com/elarcagrillunico" },
+            { img: "https://primerastereoprueba.netlify.app/El%20Arca%20Grill.png", link: "https://instagram.com/elarcagrillunico" },
             { img: "https://primerastereo.netlify.app/disponible2.jpg", link: "https://api.whatsapp.com/send?phone=+5804127097429" },
             { img: "https://primerastereo.netlify.app/Alvacom%20Systems.jpg", link: "https://www.instagram.com/alvacomsystems" },
             { img: "https://primerastereo.netlify.app/KINESIOLOGIA2.gif", link: "https://www.instagram.com/nely_alvarez" },
@@ -205,7 +204,6 @@
             const audioPlayer = new Audio();
             const playBtn = document.getElementById('play-btn');
             const volumeSlider = document.getElementById('volume-slider');
-            const marqueeContainer = document.getElementById('marquee-container');
             const statusText = document.getElementById('status-text');
             const bars = document.querySelectorAll('#radio-visualizer .bar');
             const albumArtBg = document.getElementById('album-art-bg');
@@ -300,17 +298,6 @@
                     albumArtBg.classList.remove('default-logo-mode');
                 }
             }
-
-            function updateMarqueeState() {
-                if (!marqueeContainer || !statusText) return;
-                statusText.classList.remove('scrolling');
-                requestAnimationFrame(() => {
-                    if (statusText.scrollWidth > marqueeContainer.clientWidth) {
-                        statusText.classList.add('scrolling');
-                    }
-                });
-            }
-            window.addEventListener('resize', updateMarqueeState);
 
             const tag = document.createElement('script');
             tag.src = "https://www.youtube.com/iframe_api";
@@ -679,7 +666,6 @@
                         const currentTrack = data.title;
                         const currentArtist = (data.artist && data.artist.name) ? data.artist.name : 'PRIMERA STEREO';
                         statusText.innerHTML = `<span class='metadata-artist'>${currentArtist}</span> - <span class='metadata-track'>${currentTrack}</span>`;
-                        updateMarqueeState();
                         if (currentArtist !== currentArtistGlobal || currentTrack !== currentTrackGlobal) {
                             currentArtistGlobal = currentArtist; currentTrackGlobal = currentTrack;
                             
