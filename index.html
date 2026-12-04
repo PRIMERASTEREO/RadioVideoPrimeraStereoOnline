@@ -2,13 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <!-- Build v7 - Primera Stereo -->
-<!-- This site is hosted on Netlify. Anyone can build and deploy a site
-     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=ffeef5e5-afe6-48f4-99b6-54ffcdfcac78
-     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
-<!-- This site is hosted on Netlify. Anyone can build and deploy a site
-     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=de2d202b-8287-4e22-9488-62cf36bbef11
-     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+    <!-- Build v8 - Primera Stereo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>🎵 PRIMERA STEREO 📻 RADIO VIDEO ONLINE 🎵</title>
     <link rel="manifest" href="manifest.json">
@@ -29,7 +23,6 @@
         html, body { width: 100% !important; height: 100vh !important; height: 100dvh !important; overflow: hidden !important; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #0b0c10; color: #ffffff; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
         .app-container { position: relative !important; width: 100% !important; height: 100vh !important; height: 100dvh !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; align-items: center !important; background: linear-gradient(rgba(0, 0, 0, 0.70), rgba(0, 0, 0, 0.70)), url('https://primera-stereo.netlify.app/PSRO5-5.png') no-repeat center center !important; background-size: cover !important; background-attachment: fixed !important; padding: env(safe-area-inset-top, 20px) 20px env(safe-area-inset-bottom, 20px) 20px !important; text-align: center !important; box-sizing: border-box !important; }
 
-        
         .controls-hidden { opacity: 0 !important; pointer-events: none !important; }
 
         .header-section { z-index: 10; width: 100%; margin-top: 0px; flex-shrink: 0; }
@@ -88,8 +81,9 @@
         .metadata-artist { color: #fc7f03 !important; font-weight: bold; }
         .metadata-separator { color: #ffffff !important; margin: 0 6px; }
         .metadata-track { color: #00d4ff !important; font-weight: bold; }
-        .marquee-container { flex: 1; overflow: hidden; position: relative; display: flex; align-items: center; height: 20px; }
-        .marquee-text { display: inline-block; white-space: nowrap; position: absolute; animation: marqueeEffect 14s linear infinite; line-height: 20px; }
+        .marquee-container { flex: 1; overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; height: 20px; }
+        .marquee-text { display: inline-block; white-space: nowrap; line-height: 20px; }
+        .marquee-text.scrolling { position: absolute; left: 0; animation: marqueeEffect 14s linear infinite; }
         @keyframes marqueeEffect { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
         .footer-section { z-index: 10; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 2px; margin-bottom: 5px; flex-shrink: 0; }
         .social-title { font-size: 8pt; color: #00d4ff !important; font-weight: bold; }
@@ -135,30 +129,30 @@
 
         <div class="status-badge" id="status">
             <i class="fas fa-broadcast-tower" id="status-icon"></i>
-            <div class="marquee-container"><span class="marquee-text" id="status-text">Sincronizando señal en vivo...</span></div>
+            <div class="marquee-container" id="marquee-container"><span class="marquee-text" id="status-text">Sincronizando señal en vivo...</span></div>
         </div>
 
         <div class="footer-section">
             <div id="banner-container" style="width: 100%; max-width: 440px; margin: 0 auto 0px auto; display: flex; flex-direction: column; align-items: center; padding: 0 0px;">
                 <div style="font-size: 12px; color: #fc7f03 !important; font-weight: bold; font-family: Verdana; letter-spacing: 1px; margin-bottom: 2px; text-transform: uppercase;">Tu Publicidad Aquí</div>
-                <a id="ad-link" href="" target="_blank" style="width: 100%; display: block;">
+                <a id="ad-link" href="https://api.whatsapp.com/send?phone=+5804127097429" target="_blank" rel="noopener noreferrer" style="width: 100%; display: block;">
                     <img id="ad-banner" src="https://primerastereo.netlify.app/disponible3.jpg" alt="Tu Publicidad Aquí" style="width: 100%; height: 50px; object-fit: fill; border: 0; border-radius: 4px;">
                 </a>
             </div>
 
             <div class="social-title"><img src="https://primerastereo.netlify.app/redes-sociales.png" alt="Icono" style="width: 20px; height: auto;">  SÍGUENOS EN NUESTRAS REDES SOCIALES:</div>
             <div class="social-icons">
-                <a href="https://www.facebook.com/PrimeraStereoRadio" class="social-btn facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
-                <a href="https://www.instagram.com/Primera.Stereo/" class="social-btn instagram" target="_blank"><i class="fab fa-instagram"></i></a>
-                <a href="https://www.tiktok.com/@primerastereo" class="social-btn tiktok" target="_blank"><i class="fab fa-tiktok"></i></a>
-                <a href="https://www.youtube.com/@PrimeraStereo" class="social-btn youtube" target="_blank"><i class="fab fa-youtube"></i></a>
-                <a href="https://www.appcreator24.com/app3819260-6rbmq8" class="social-btn google-play" target="_blank"><i class="fab fa-google-play"></i></a>
-                <a href="https://wa.link/lplcl8" class="social-btn whatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.facebook.com/PrimeraStereoRadio" class="social-btn facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/Primera.Stereo/" class="social-btn instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.tiktok.com/@primerastereo" class="social-btn tiktok" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok"></i></a>
+                <a href="https://www.youtube.com/@PrimeraStereo" class="social-btn youtube" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
+                <a href="https://www.appcreator24.com/app3819260-6rbmq8" class="social-btn google-play" target="_blank" rel="noopener noreferrer"><i class="fab fa-google-play"></i></a>
+                <a href="https://wa.link/lplcl8" class="social-btn whatsapp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
             </div>
             <div class="copyright" style="margin-top: 0px; text-align: center; color: #ff7b00; font-size: 8px; font-family: sans-serif;">
                 © 2010 - 2026 Primera Stereo Radio Video Online<br>
                 <span style="margin-left: 5px;">
-                    <a href='https://primera-stereo.netlify.app/privacidad' style='color: #00d4ff; font-size: 8px; text-decoration: underline;' target='_blank'>Política de Privacidad</a>
+                    <a href="https://primera-stereo.netlify.app/privacidad" style="color: #00d4ff; font-size: 8px; text-decoration: underline;" target="_blank" rel="noopener noreferrer">Política de Privacidad</a>
                 </span>
             </div>
 
@@ -174,19 +168,19 @@
 
     <script>
         const banners = [
-            { img: "https://primerastereoradiovideoonline.netlify.app/El%20Arca%20Grill.png", link: "https://instagram.com/elarcagrillunico" },
+            { img: "https://primerastereoprueba.netlify.app/El%20Arca%20Grill.png", link: "https://instagram.com/elarcagrillunico" },
             { img: "https://primerastereo.netlify.app/disponible2.jpg", link: "https://api.whatsapp.com/send?phone=+5804127097429" },
             { img: "https://primerastereo.netlify.app/Alvacom%20Systems.jpg", link: "https://www.instagram.com/alvacomsystems" },
             { img: "https://primerastereo.netlify.app/KINESIOLOGIA2.gif", link: "https://www.instagram.com/nely_alvarez" },
-            { img: "https://primerastereoprueba.netlify.app/Diseño sin título.gif", link: "http://www.en3d.io" },
+            { img: "https://primerastereoprueba.netlify.app/Diseño sin título.gif", link: "https://www.en3d.io" },
             { img: "https://primerastereo.netlify.app/EL%20PALADAR%20GRILL4.png", link: "https://wa.me/584241897086" },
-            { img: "https://primera-stereo.netlify.app/BANNER%20ELENA.png", link: "https://api.whatsapp.com/send?phone=+5804127102509" },
-            
+            { img: "https://primera-stereo.netlify.app/BANNER%20ELENA.png", link: "https://api.whatsapp.com/send?phone=+5804127102509" }
         ];
         let bIdx = 0;
+        let bannerInterval = null;
 
         function updateBanners() {
-            if(banners.length > 0) {
+            if (banners.length > 0) {
                 document.getElementById('ad-banner').src = banners[bIdx].img;
                 document.getElementById('ad-link').href = banners[bIdx].link;
                 bIdx = (bIdx + 1) % banners.length;
@@ -195,21 +189,23 @@
    
         function registrarVisita() {
             var visitasHistoricas = 1236783; 
-            var nuevasVisitas = parseInt(localStorage.getItem('visitas_nuevas') || 0) + 1;
+            var nuevasVisitas = parseInt(localStorage.getItem('visitas_nuevas') || 0, 10) + 1;
             localStorage.setItem('visitas_nuevas', nuevasVisitas);
             
             var totalSuma = visitasHistoricas + nuevasVisitas;
             document.getElementById('mi-contador').innerText = totalSuma.toLocaleString();
             
             updateBanners();
-            setInterval(updateBanners, 10000);
+            if (!bannerInterval) {
+                bannerInterval = setInterval(updateBanners, 10000);
+            }
         }
 
         document.addEventListener('DOMContentLoaded', function() {
             const audioPlayer = new Audio();
             const playBtn = document.getElementById('play-btn');
             const volumeSlider = document.getElementById('volume-slider');
-            const statusIcon = document.getElementById('status-icon');
+            const marqueeContainer = document.getElementById('marquee-container');
             const statusText = document.getElementById('status-text');
             const bars = document.querySelectorAll('#radio-visualizer .bar');
             const albumArtBg = document.getElementById('album-art-bg');
@@ -218,6 +214,9 @@
             const streamUrl = 'https://primerastereo.stream.laut.fm/primerastereo';
             const metadataApiUrl = 'https://api.laut.fm/station/primerastereo/current_song';
             const defaultLogoUrl = 'https://primerastereoradiovideoonline.netlify.app/portada3.png'; 
+            const CACHE_PREFIX = 'yt_v3_';
+            const MAX_CACHE_ENTRIES = 150;
+            const KEY_STATE_STORAGE = 'yt_key_state_v1';
             
             const YOUTUBE_API_KEYS = [
                 "AIzaSyBg2xTKCbe0ZTZzisnDFyb-c_Hw4J0kIv0", // Llave Proyecto 1(Actual)                
@@ -235,9 +234,56 @@
                 "AIzaSyA7wsWPS20LXSGEpNhjYvSudC1Yq7bZMcc", // Llave Proyecto 13
                 "AIzaSyB587PR4Xec8bS3VpFu7si5lYZwYweyijQ"  // Llave Proyecto 14
             ];
-            let currentKeyIndex = 0; 
+
+            function getTodayTag() {
+                return new Date().toISOString().slice(0, 10);
+            }
+
+            function loadKeyIndex() {
+                try {
+                    const saved = JSON.parse(localStorage.getItem(KEY_STATE_STORAGE) || 'null');
+                    if (saved && saved.date === getTodayTag() && typeof saved.index === 'number') {
+                        return Math.max(0, Math.min(saved.index, YOUTUBE_API_KEYS.length));
+                    }
+                } catch (e) {}
+                return 0;
+            }
+
+            function saveKeyIndex(idx) {
+                try {
+                    localStorage.setItem(KEY_STATE_STORAGE, JSON.stringify({
+                        date: getTodayTag(),
+                        index: idx,
+                        updatedAt: Date.now()
+                    }));
+                } catch (e) {}
+            }
+
+            function cleanupVideoCache() {
+                try {
+                    const v3Keys = [];
+                    for (let i = localStorage.length - 1; i >= 0; i--) {
+                        const k = localStorage.key(i);
+                        if (!k) continue;
+                        if (k.startsWith('yt_v1_') || k.startsWith('yt_v2_')) {
+                            localStorage.removeItem(k);
+                        } else if (k.startsWith(CACHE_PREFIX)) {
+                            v3Keys.push(k);
+                        }
+                    }
+                    if (v3Keys.length > MAX_CACHE_ENTRIES) {
+                        const excess = v3Keys.length - MAX_CACHE_ENTRIES;
+                        for (let i = 0; i < excess; i++) {
+                            localStorage.removeItem(v3Keys[i]);
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            cleanupVideoCache();
+            let currentKeyIndex = loadKeyIndex(); 
             
-            let ytPlayer = null, isPlayerReady = false, currentArtistGlobal = "", currentTrackGlobal = "", isPlaying = false, metadataInterval = null, visualizerInterval = null;
+            let ytPlayer = null, isPlayerReady = false, currentArtistGlobal = "", currentTrackGlobal = "", isPlaying = false, visualizerInterval = null;
             let estaBuscandoVideo = false;
             let activeCacheKey = "";
             let artSearchToken = 0;
@@ -255,6 +301,17 @@
                 }
             }
 
+            function updateMarqueeState() {
+                if (!marqueeContainer || !statusText) return;
+                statusText.classList.remove('scrolling');
+                requestAnimationFrame(() => {
+                    if (statusText.scrollWidth > marqueeContainer.clientWidth) {
+                        statusText.classList.add('scrolling');
+                    }
+                });
+            }
+            window.addEventListener('resize', updateMarqueeState);
+
             const tag = document.createElement('script');
             tag.src = "https://www.youtube.com/iframe_api";
             const firstScriptTag = document.getElementsByTagName('script')[0];
@@ -266,11 +323,11 @@
                     playerVars: { 'autoplay': 1, 'controls': 0, 'rel': 0, 'loop': 1, 'mute': 1, 'playsinline': 1, 'disablekb': 1, 'cc_load_policy': 0, 'iv_load_policy': 3, 'origin': window.location.origin },
                     events: {
                         'onReady': function(event) { event.target.mute(); isPlayerReady = true; if (currentTrackGlobal && currentArtistGlobal) { searchAndPlayVideo(currentTrackGlobal, currentArtistGlobal); } },
-                        'onError': function(event) { 
+                        'onError': function() { 
                             console.warn("⚠️ Error detectado en el reproductor de YouTube.");
                             isPlayerReady = true;
                             if (activeCacheKey) {
-                                localStorage.removeItem(`yt_v2_${activeCacheKey}`);
+                                localStorage.removeItem(`${CACHE_PREFIX}${activeCacheKey}`);
                                 activeCacheKey = "";
                             }
                             fallbackToArtMode(currentTrackGlobal, currentArtistGlobal); 
@@ -493,16 +550,17 @@
                 
                 const cacheKey = btoa(unescape(encodeURIComponent(normalizedSignature))); 
                 activeCacheKey = cacheKey;
-                const cachedVideoId = localStorage.getItem(`yt_v2_${cacheKey}`);
+                const cachedVideoId = localStorage.getItem(`${CACHE_PREFIX}${cacheKey}`);
                 
                 if (cachedVideoId) {
-                    console.log("Video recuperado del caché v2 (0 cuota consumida):", cachedVideoId);
+                    console.log("Video recuperado del caché v3 (0 cuota consumida):", cachedVideoId);
                     executeVideoLoad(cachedVideoId, track, artist);
                     estaBuscandoVideo = false; 
                     return;
                 }
 
-                console.log("🔍 Canción nueva. Buscando video coincidente con el artista en YouTube con Llave Índice: " + currentKeyIndex);
+                currentKeyIndex = loadKeyIndex();
+                console.log("🔍 Canción nueva. Buscando video en YouTube con Llave Índice: " + currentKeyIndex);
                 
                 while (currentKeyIndex < YOUTUBE_API_KEYS.length) {
                     const activeKey = YOUTUBE_API_KEYS[currentKeyIndex];
@@ -513,6 +571,7 @@
                         if (response.status === 403 || response.status === 429) {
                             console.warn(`⚠️ Llave Proyecto ${currentKeyIndex + 1} agotada. Rotando...`);
                             currentKeyIndex++;
+                            saveKeyIndex(currentKeyIndex);
                             continue;
                         }
 
@@ -528,6 +587,8 @@
                                 title.includes("LYRICS") ||
                                 title.includes("LYRIC") ||
                                 title.includes("LETRA") ||
+                                title.includes("SUBTITLES") ||
+                                title.includes("SUBTITULADO") ||
                                 title.includes("REACCION") ||
                                 title.includes("REACCIÓN") ||
                                 title.includes("REACTION") ||
@@ -548,7 +609,11 @@
                         const validVideo = officialFirst || validVideos[0];
 
                         if (validVideo) {
-                            localStorage.setItem(`yt_v2_${cacheKey}`, validVideo.id.videoId);
+                            try {
+                                localStorage.setItem(`${CACHE_PREFIX}${cacheKey}`, validVideo.id.videoId);
+                            } catch (e) {
+                                cleanupVideoCache();
+                            }
                             executeVideoLoad(validVideo.id.videoId, track, artist);
                             estaBuscandoVideo = false; 
                             return; 
@@ -564,7 +629,7 @@
                     }
                 }
                 
-                console.error("Todas las API Keys del rotador se han agotado.");
+                console.error("Todas las API Keys del rotador se han agotado hoy.");
                 fallbackToArtMode(track, artist);
                 estaBuscandoVideo = false; 
             }
@@ -608,12 +673,13 @@
             
             async function updateMetadata() {
                 try {
-                    const response = await fetch(metadataApiUrl + '?t=' + new Date().getTime());
+                    const response = await fetch(metadataApiUrl + '?t=' + new Date().getTime(), { cache: 'no-store' });
                     const data = await response.json();
                     if (data && data.title) {
                         const currentTrack = data.title;
                         const currentArtist = (data.artist && data.artist.name) ? data.artist.name : 'PRIMERA STEREO';
                         statusText.innerHTML = `<span class='metadata-artist'>${currentArtist}</span> - <span class='metadata-track'>${currentTrack}</span>`;
+                        updateMarqueeState();
                         if (currentArtist !== currentArtistGlobal || currentTrack !== currentTrackGlobal) {
                             currentArtistGlobal = currentArtist; currentTrackGlobal = currentTrack;
                             
