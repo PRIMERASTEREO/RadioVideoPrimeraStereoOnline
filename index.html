@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <!-- Build v7 - Primera Stereo -->
 <!-- This site is hosted on Netlify. Anyone can build and deploy a site
      like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=ffeef5e5-afe6-48f4-99b6-54ffcdfcac78
      Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
@@ -34,12 +35,13 @@
         .header-section { z-index: 10; width: 100%; margin-top: 0px; flex-shrink: 0; }
         .main-logo { font-size: 22pt; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; background: linear-gradient(45deg, #ff7b00, #ffae00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0px 4px 10px rgba(0,0,0,0.3); }
         .sub-logo { font-size: 13pt; font-weight: bold; color: #00d4ff; letter-spacing: 2px; margin-top: -2px; text-shadow: 0px 2px 8px rgba(0, 0, 0, 0.9); }
-        .player-card { position: relative; overflow: hidden; z-index: 5; width: 100%; max-width: 440px; height: 440px; background: #14161a; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 20px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.9); margin: auto 0 !important; flex-shrink: 0; }
-        .album-art-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 6; background-size: cover; background-position: center; background-repeat: no-repeat; transition: opacity 0.4s ease; opacity: 1; }
-        .player-video-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; background: #000000; opacity: 0; transition: opacity 0.4s ease; pointer-events: none; overflow: hidden; }
-        .player-card.video-mode .player-video-bg { z-index: 7; opacity: 1; }
+        .player-card { position: relative; overflow: hidden; z-index: 5; width: 100%; max-width: 500px; height: 350px; background: #14161a; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 20px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.9); margin: auto 0 !important; flex-shrink: 0; }
+        .album-art-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 6; background-size: cover; background-position: center; background-repeat: no-repeat; background-color: #0b0c10; transition: opacity 0.4s ease; opacity: 1; }
+        .album-art-bg.default-logo-mode { background-size: contain !important; background-position: center center !important; background-color: #0b0c10 !important; }
+        .player-video-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; background: #000000; opacity: 0; transition: opacity 0.4s ease; pointer-events: none !important; overflow: hidden; }
+        .player-card.video-mode .player-video-bg { z-index: 7; opacity: 1; pointer-events: none !important; }
         .player-card.video-mode .album-art-bg { opacity: 0; }
-        .player-video-bg iframe, #yt-player-element { width: 100% !important; height: 100% !important; border: none !important; transform: scale(1.35) !important; object-fit: cover !important; }
+        .player-video-bg iframe, #yt-player-element { width: 100% !important; height: 100% !important; border: none !important; transform: scale(1.30) !important; transform-origin: center center !important; object-fit: cover !important; pointer-events: none !important; }
         .hover-control { 
             position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 8; 
             display: flex; flex-direction: column; align-items: center; justify-content: center; 
@@ -48,10 +50,27 @@
         }
         
         .player-card:hover .hover-control, .player-card:active .hover-control { 
-            opacity: 1 !important; pointer-events: auto !important; .player-card.touch-active .hover-control
+            opacity: 1 !important; pointer-events: none;
+        }
+        .player-card:hover .hover-control .play-btn,
+        .player-card:hover .hover-control .volume-container,
+        .player-card:active .hover-control .play-btn,
+        .player-card:active .hover-control .volume-container {
+            pointer-events: auto;
+        }
+        .player-card.touch-active .hover-control { opacity: 1 !important; pointer-events: none; }
+        .player-card.touch-active .hover-control .play-btn,
+        .player-card.touch-active .hover-control .volume-container {
+            pointer-events: auto;
         }
         .player-card.video-mode .hover-control { opacity: 0; background: rgba(0, 0, 0, 0); pointer-events: none; }
-        .player-card.video-mode:hover .hover-control, .player-card.video-mode:active .hover-control { opacity: 1 !important; background: rgba(0, 0, 0, 0.75) !important; pointer-events: auto !important; }
+        .player-card.video-mode:hover .hover-control, .player-card.video-mode:active .hover-control { opacity: 1 !important; background: rgba(0, 0, 0, 0.75) !important; pointer-events: none; }
+        .player-card.video-mode:hover .hover-control .play-btn,
+        .player-card.video-mode:hover .hover-control .volume-container,
+        .player-card.video-mode:active .hover-control .play-btn,
+        .player-card.video-mode:active .hover-control .volume-container {
+            pointer-events: auto;
+        }
         .station-title { font-size: 12pt; font-weight: bold; color: #fc7f03; letter-spacing: 1px; text-shadow: 0 2px 6px rgba(0,0,0,1); }
         .station-subtitle { font-size: 10pt; color: #00d4ff; font-weight: 600; margin-top: -20px; text-shadow: 0 2px 4px rgba(0,0,0,1); }
         .bars-container { display: flex; align-items: flex-end; justify-content: center; gap: 3px; height: 35px; margin: 5px 0; transition: opacity 0.3s ease; }
@@ -65,7 +84,7 @@
         .volume-slider { flex: 1; -webkit-appearance: none; appearance: none; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.3); outline: none; }
         .volume-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #00d4ff; cursor: pointer; transition: transform 0.1s ease; }
         .volume-slider::-webkit-slider-thumb:hover { transform: scale(1.3); }
-        .status-badge { position: relative; display: flex; align-items: center; justify-content: flex-start; gap: 10px; font-size: 8pt; font-weight: bold; color: #ffffff; z-index: 10; width: 100%; max-width: 440px; padding: 12px 15px; background: rgba(20, 22, 26, 0.95); border-radius: 12px; min-height: 48px; border: 1px solid rgba(255, 255, 255, 0.15); margin-top: 5px; margin-bottom: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.5); overflow: hidden; flex-shrink: 0; }
+        .status-badge { position: relative; display: flex; align-items: center; justify-content: flex-start; gap: 10px; font-size: 8pt; font-weight: bold; color: #ffffff; z-index: 10; width: 100%; max-width: 500px; padding: 12px 15px; background: rgba(20, 22, 26, 0.95); border-radius: 12px; min-height: 48px; border: 1px solid rgba(255, 255, 255, 0.15); margin-top: 5px; margin-bottom: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.5); overflow: hidden; flex-shrink: 0; }
         .metadata-artist { color: #fc7f03 !important; font-weight: bold; }
         .metadata-separator { color: #ffffff !important; margin: 0 6px; }
         .metadata-track { color: #00d4ff !important; font-weight: bold; }
@@ -84,7 +103,7 @@
         .social-btn.google-play:hover { background: #20e8c7; }
         .social-btn.whatsapp:hover { background: #20e825; }
         .copyright { font-size: 8pt; color: #00d4ff; line-height: 1.3; }
-        @media (max-height: 660px) or (max-width: 480px) { .player-card, .status-badge { max-width: 320px; font-size: 8pt; } .player-card { height: 300px; } .main-logo { font-size: 18pt; } .play-btn { width: 55px; height: 55px; font-size: 20px; } .bars-container { height: 25px; } }
+        @media (max-height: 660px) or (max-width: 480px) { .player-card, .status-badge { max-width: 340px; font-size: 8pt; } .player-card { height: 290px; } .main-logo { font-size: 18pt; } .play-btn { width: 55px; height: 55px; font-size: 20px; } .bars-container { height: 25px; } }
     </style>
 </head>
 <body>
@@ -96,7 +115,7 @@
         </div>
 
         <div class="player-card art-mode" id="player-card">
-            <div id="album-art-bg" class="album-art-bg"></div>
+            <div id="album-art-bg" class="album-art-bg default-logo-mode"></div>
             <div id="player-video-bg" class="player-video-bg"><div id="yt-player-element"></div></div>
             <div class="hover-control" id="hover-control">
                 <div class="station-title">Primera Stereo</div>
@@ -155,7 +174,7 @@
 
     <script>
         const banners = [
-            { img: "El%20Arca%20Grill.png", link: "https://instagram.com/elarcagrillunico" },
+            { img: "https://primerastereoradiovideoonline.netlify.app/El%20Arca%20Grill.png", link: "https://instagram.com/elarcagrillunico" },
             { img: "https://primerastereo.netlify.app/disponible2.jpg", link: "https://api.whatsapp.com/send?phone=+5804127097429" },
             { img: "https://primerastereo.netlify.app/Alvacom%20Systems.jpg", link: "https://www.instagram.com/alvacomsystems" },
             { img: "https://primerastereo.netlify.app/KINESIOLOGIA2.gif", link: "https://www.instagram.com/nely_alvarez" },
@@ -225,7 +244,16 @@
             
             audioPlayer.src = streamUrl;
             audioPlayer.volume = volumeSlider.value;
-            albumArtBg.style.backgroundImage = `url('${defaultLogoUrl}')`;
+            setArtBackground(defaultLogoUrl, true);
+
+            function setArtBackground(url, isDefaultLogo) {
+                albumArtBg.style.backgroundImage = `url('${url}')`;
+                if (isDefaultLogo) {
+                    albumArtBg.classList.add('default-logo-mode');
+                } else {
+                    albumArtBg.classList.remove('default-logo-mode');
+                }
+            }
 
             const tag = document.createElement('script');
             tag.src = "https://www.youtube.com/iframe_api";
@@ -235,14 +263,14 @@
             window.onYouTubeIframeAPIReady = function() {
                 ytPlayer = new YT.Player('yt-player-element', {
                     height: '100%', width: '100%', videoId: 'dQw4w9WgXcQ', 
-                    playerVars: { 'autoplay': 1, 'controls': 0, 'rel': 0, 'loop': 1, 'mute': 1, 'playsinline': 1, 'disablekb': 1, 'origin': window.location.origin },
+                    playerVars: { 'autoplay': 1, 'controls': 0, 'rel': 0, 'loop': 1, 'mute': 1, 'playsinline': 1, 'disablekb': 1, 'cc_load_policy': 0, 'iv_load_policy': 3, 'origin': window.location.origin },
                     events: {
                         'onReady': function(event) { event.target.mute(); isPlayerReady = true; if (currentTrackGlobal && currentArtistGlobal) { searchAndPlayVideo(currentTrackGlobal, currentArtistGlobal); } },
                         'onError': function(event) { 
                             console.warn("⚠️ Error detectado en el reproductor de YouTube.");
                             isPlayerReady = true;
                             if (activeCacheKey) {
-                                localStorage.removeItem(`yt_${activeCacheKey}`);
+                                localStorage.removeItem(`yt_v2_${activeCacheKey}`);
                                 activeCacheKey = "";
                             }
                             fallbackToArtMode(currentTrackGlobal, currentArtistGlobal); 
@@ -358,7 +386,7 @@
                     const tester = new Image();
                     tester.onload = function() {
                         if (token !== artSearchToken) { resolve(false); return; }
-                        albumArtBg.style.backgroundImage = `url('${url}')`;
+                        setArtBackground(url, false);
                         resolve(true);
                     };
                     tester.onerror = function() { resolve(false); };
@@ -368,7 +396,7 @@
 
             async function getAlbumArtCascade(track, artist) {
                 const token = ++artSearchToken;
-                albumArtBg.style.backgroundImage = `url('${defaultLogoUrl}')`;
+                setArtBackground(defaultLogoUrl, true);
 
                 const cleanTrack = (track || "").replace(/\(.*?\)/g, "").replace(/\[.*?\]/g, "").trim();
                 const cleanArtist = (artist || "").replace(/\(.*?\)/g, "").replace(/\[.*?\]/g, "").trim();
@@ -437,18 +465,18 @@
 
                 // Última opción: Logo por defecto de la radio
                 if (token === artSearchToken) {
-                    albumArtBg.style.backgroundImage = `url('${defaultLogoUrl}')`;
+                    setArtBackground(defaultLogoUrl, true);
                 }
             }
 
             async function searchAndPlayVideo(track, artist) {
-                const trackUpper = track.toUpperCase();
-                const artistUpper = artist.toUpperCase();
+                const trackUpper = (track || "").toUpperCase();
+                const artistUpper = (artist || "").toUpperCase();
 
-                if (trackUpper.includes("PRIMERA STEREO") || artistUpper.includes("PRIMERA STEREO") || trackUpper.includes("JINGLE")) {
+                if (!artist || trackUpper.includes("PRIMERA STEREO") || artistUpper.includes("PRIMERA STEREO") || trackUpper.includes("JINGLE")) {
                     artSearchToken++;
                     if (ytPlayer && ytPlayer.stopVideo) { try { ytPlayer.stopVideo(); } catch(e){} }
-                    albumArtBg.style.backgroundImage = `url('${defaultLogoUrl}')`;
+                    setArtBackground(defaultLogoUrl, true);
                     playerCard.classList.remove('video-mode');
                     playerCard.classList.add('art-mode');
                     hoverControl.classList.remove('controls-hidden');
@@ -458,22 +486,23 @@
                 if (estaBuscandoVideo) return;
                 estaBuscandoVideo = true;
 
-                let cleanTrack = track.replace(/\(.*?\)/g, "").replace(/\[.*?\]/g, "").trim();
-                const videoQuery = `${artist} ${cleanTrack} "Official Video"`;
+                const cleanTrack = track.replace(/\(.*?\)/g, "").replace(/\[.*?\]/g, "").trim();
+                const cleanArtist = artist.replace(/\(.*?\)/g, "").replace(/\[.*?\]/g, "").trim();
+                const normalizedSignature = normalizeText(`${cleanArtist} ${cleanTrack}`);
+                const videoQuery = `${cleanArtist} ${cleanTrack} official video`;
                 
-                // 1ERO: Buscar VIDEO OFICIAL (caché local o YouTube API)
-                const cacheKey = btoa(unescape(encodeURIComponent(videoQuery))); 
+                const cacheKey = btoa(unescape(encodeURIComponent(normalizedSignature))); 
                 activeCacheKey = cacheKey;
-                const cachedVideoId = localStorage.getItem(`yt_${cacheKey}`);
+                const cachedVideoId = localStorage.getItem(`yt_v2_${cacheKey}`);
                 
                 if (cachedVideoId) {
-                    console.log("Video recuperado del caché local (0 cuota consumida):", cachedVideoId);
+                    console.log("Video recuperado del caché v2 (0 cuota consumida):", cachedVideoId);
                     executeVideoLoad(cachedVideoId, track, artist);
                     estaBuscandoVideo = false; 
                     return;
                 }
 
-                console.log("🔍 Canción nueva. Buscando Video Oficial en YouTube con Llave Índice: " + currentKeyIndex + " (Proyecto " + (currentKeyIndex + 1) + ")");
+                console.log("🔍 Canción nueva. Buscando video coincidente con el artista en YouTube con Llave Índice: " + currentKeyIndex);
                 
                 while (currentKeyIndex < YOUTUBE_API_KEYS.length) {
                     const activeKey = YOUTUBE_API_KEYS[currentKeyIndex];
@@ -491,7 +520,9 @@
                         const items = Array.isArray(data.items) ? data.items : [];
 
                         const validVideos = items.filter(item => {
-                            const title = item.snippet.title.toUpperCase();
+                            const rawTitle = item.snippet.title || "";
+                            const title = rawTitle.toUpperCase();
+                            const channelTitle = (item.snippet.channelTitle || "");
                             const isBlockedType = title.includes("COVER") ||
                                 title.includes("KARAOKE") ||
                                 title.includes("LYRICS") ||
@@ -504,23 +535,24 @@
                                 title.includes("INSTRUMENTAL") ||
                                 title.includes("LIVE") ||
                                 title.includes("EN VIVO");
-                            const hasOfficialTag = title.includes("OFFICIAL VIDEO") ||
-                                title.includes("VIDEO OFICIAL") ||
-                                title.includes("OFFICIAL MUSIC VIDEO") ||
-                                title.includes("M/V") ||
-                                title.includes("MV");
-                            return !isBlockedType && hasOfficialTag;
+                            const matchesArtist = artistMatches(cleanArtist, rawTitle) || artistMatches(cleanArtist, channelTitle);
+                            const matchesSong = trackMatches(cleanTrack, rawTitle);
+                            return !isBlockedType && matchesArtist && matchesSong;
                         });
 
-                        const validVideo = validVideos[0];
+                        const officialFirst = validVideos.find(v => {
+                            const t = (v.snippet.title || "").toUpperCase();
+                            return t.includes("OFFICIAL VIDEO") || t.includes("VIDEO OFICIAL") || t.includes("OFFICIAL MUSIC VIDEO") || t.includes("M/V") || t.includes("MV");
+                        });
+
+                        const validVideo = officialFirst || validVideos[0];
 
                         if (validVideo) {
-                            localStorage.setItem(`yt_${cacheKey}`, validVideo.id.videoId);
+                            localStorage.setItem(`yt_v2_${cacheKey}`, validVideo.id.videoId);
                             executeVideoLoad(validVideo.id.videoId, track, artist);
                             estaBuscandoVideo = false; 
                             return; 
                         } else {
-                            // 2DO y 3ERO: Si no hay video oficial, buscar carátula y si falla, logo por defecto
                             fallbackToArtMode(track, artist);
                             estaBuscandoVideo = false;
                             return;
@@ -544,7 +576,15 @@
                 if (track && artist) {
                     getAlbumArtCascade(track, artist);
                 } else {
-                    albumArtBg.style.backgroundImage = `url('${defaultLogoUrl}')`;
+                    setArtBackground(defaultLogoUrl, true);
+                }
+            }
+
+            function applyVideoTransform() {
+                const frame = document.querySelector('#player-video-bg iframe') || (ytPlayer && ytPlayer.getIframe ? ytPlayer.getIframe() : null);
+                if (frame) {
+                    frame.style.setProperty('transform', 'scale(1.30)', 'important');
+                    frame.style.setProperty('transform-origin', 'center center', 'important');
                 }
             }
 
@@ -556,6 +596,8 @@
                 try {
                     ytPlayer.loadVideoById({ videoId: videoId, startSeconds: 0 });
                     try { ytPlayer.mute(); } catch(e){}
+                    applyVideoTransform();
+                    setTimeout(applyVideoTransform, 250);
                     playerCard.classList.remove('art-mode');
                     playerCard.classList.add('video-mode');
                     hoverControl.classList.add('controls-hidden'); 
@@ -581,7 +623,7 @@
                             playerCard.classList.remove('video-mode');
                             playerCard.classList.add('art-mode');
                             hoverControl.classList.remove('controls-hidden');
-                            albumArtBg.style.backgroundImage = `url('${defaultLogoUrl}')`;
+                            setArtBackground(defaultLogoUrl, true);
                             searchAndPlayVideo(currentTrack, currentArtist);
                         }
                     }
