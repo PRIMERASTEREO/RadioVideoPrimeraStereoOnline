@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=ffeef5e5-afe6-48f4-99b6-54ffcdfcac78
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+    <!-- Build v21 - Primera Stereo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title> 📻 PRIMERA STEREO RADIO VIDEO ONLINE 📻 </title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0b0c10">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Primera Stereo">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" href="https://primerastereoradiovideoonline.netlify.app/portada3.png">
+    <link rel="icon" type="image/png" href="https://primerastereoradiovideoonline.netlify.app/portada3.png" sizes="512x512">
+    <link rel="icon" href="https://primerastereoradiovideoonline.netlify.app/portada3.png" sizes="192x192" />
+    <link rel="icon" href="https://primerastereoradiovideoonline.netlify.app/portada3.png" sizes="32x32" /> 
+    <link rel="icon" href="https://primerastereoradiovideoonline.netlify.app/portada3.png" sizes="16x16" />    
+    <link rel="apple-touch-icon" href="https://primerastereoradiovideoonline.netlify.app/portada3.png" />
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { width: 100% !important; height: 100vh !important; height: 100dvh !important; overflow: hidden !important; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #0b0c10; color: #ffffff; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+        .app-container { position: relative !important; width: 100% !important; height: 100vh !important; height: 100dvh !important; display: flex !important; flex-direction: column !important; justify-content: center !important; gap: 6px !important; align-items: center !important; background: linear-gradient(rgba(0, 0, 0, 0.70), rgba(0, 0, 0, 0.70)), url('https://primera-stereo.netlify.app/PSRO5-5.png') no-repeat center center !important; background-size: cover !important; background-attachment: fixed !important; padding: env(safe-area-inset-top, 10px) 20px env(safe-area-inset-bottom, 16px) 20px !important; text-align: center !important; box-sizing: border-box !important; }
+
+        .controls-hidden { opacity: 0 !important; pointer-events: none !important; }
+
+        .header-section { position: relative; z-index: 15; width: 100%; display: flex; align-items: center; justify-content: center; margin-top: 0px; margin-bottom: -14px; pointer-events: none; flex-shrink: 0; }
+        .header-logo-img { max-width: 96%; max-height: 132px; width: auto; height: auto; object-fit: contain; filter: drop-shadow(0px 4px 12px rgba(0, 0, 0, 0.9)); }
+        .player-card { position: relative; overflow: hidden; z-index: 5; width: 100%; max-width: 500px; height: 350px; background: #14161a; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 20px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.9); margin: -18px 0 0 0 !important; flex-shrink: 0; }
+        .album-art-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 6; background-size: cover; background-position: center; background-repeat: no-repeat; background-color: #0b0c10; transition: opacity 0.4s ease; opacity: 1; }
+        .album-art-bg.default-logo-mode { background-size: contain !important; background-position: center center !important; background-color: #0b0c10 !important; }
+        .player-video-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; background: #000000; opacity: 0; transition: opacity 0.4s ease; pointer-events: none !important; overflow: hidden; }
+        .player-card.video-mode .player-video-bg { z-index: 7; opacity: 1; pointer-events: none !important; }
+        .player-card.video-mode .album-art-bg { opacity: 0; }
+        .player-video-bg iframe, #yt-player-element { width: 100% !important; height: 100% !important; border: none !important; transform: scale(1.30) !important; transform-origin: center center !important; object-fit: cover !important; pointer-events: none !important; }
+        .hover-control { 
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 8; 
+            display: flex; flex-direction: column; align-items: center; justify-content: center; 
+            gap: 16px; padding: 25px; background: rgba(0, 0, 0, 0.7); 
+            transition: opacity 0.3s ease; opacity: 0; pointer-events: none;
+        }
+        
+        .player-card:hover .hover-control, .player-card:active .hover-control { 
+            opacity: 1 !important; pointer-events: none;
+        }
+        .player-card:hover .hover-control .play-btn,
+        .player-card:hover .hover-control .volume-container,
+        .player-card:active .hover-control .play-btn,
+        .player-card:active .hover-control .volume-container {
+            pointer-events: auto;
+        }
+        .player-card.touch-active .hover-control { opacity: 1 !important; pointer-events: none; }
+        .player-card.touch-active .hover-control .play-btn,
+        .player-card.touch-active .hover-control .volume-container {
+            pointer-events: auto;
+        }
+        .player-card.video-mode .hover-control { opacity: 0; background: rgba(0, 0, 0, 0); pointer-events: none; }
+        .player-card.video-mode:hover .hover-control, .player-card.video-mode:active .hover-control { opacity: 1 !important; background: rgba(0, 0, 0, 0.75) !important; pointer-events: none; }
+        .player-card.video-mode:hover .hover-control .play-btn,
+        .player-card.video-mode:hover .hover-control .volume-container,
+        .player-card.video-mode:active .hover-control .play-btn,
+        .player-card.video-mode:active .hover-control .volume-container {
+            pointer-events: auto;
+        }
+        .station-title { font-size: 12pt; font-weight: bold; color: #fc7f03; letter-spacing: 1px; text-shadow: 0 2px 6px rgba(0,0,0,1); }
+        .station-subtitle { font-size: 10pt; color: #00d4ff; font-weight: 600; margin-top: -20px; text-shadow: 0 2px 4px rgba(0,0,0,1); }
+        .bars-container { display: flex; align-items: flex-end; justify-content: center; gap: 3px; height: 35px; margin: 5px 0; transition: opacity 0.3s ease; }
+        .player-card.video-mode .bars-container { opacity: 0 !important; }
+        .bar { width: 4px; height: 5px; background-color: #fc7f03; border-radius: 2px; transition: height 0.2s ease; }
+        .play-btn { width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(135deg, #0072ff, #00d4ff); border: none; outline: none; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0, 114, 255, 0.6); color: white; font-size: 26px; transition: transform 0.2s ease, box-shadow 0.3s ease; z-index: 12; }
+        .play-btn:hover { transform: scale(1.1) !important; box-shadow: 0 6px 24px rgba(0, 212, 255, 0.8) !important; }
+        .volume-container { display: flex; align-items: center; gap: 10px; width: 85%; margin-top: 5px; background: rgba(0, 0, 0, 0.6); padding: 8px 14px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.1); transition: border-color 0.2s ease; }
+        .volume-container:hover { border-color: rgba(0, 212, 255, 0.5); }
+        .volume-icon { color: #fc7f03; font-size: 14px; }
+        .volume-slider { flex: 1; -webkit-appearance: none; appearance: none; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.3); outline: none; }
+        .volume-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #00d4ff; cursor: pointer; transition: transform 0.1s ease; }
+        .volume-slider::-webkit-slider-thumb:hover { transform: scale(1.3); }
+        .status-badge { position: relative; display: flex; align-items: center; justify-content: flex-start; gap: 10px; font-size: 8pt; font-weight: bold; color: #ffffff; z-index: 10; width: 100%; max-width: 500px; padding: 10px 15px; background: rgba(20, 22, 26, 0.95); border-radius: 12px; min-height: 44px; border: 1px solid rgba(255, 255, 255, 0.15); margin-top: 6px; margin-bottom: 2px; box-shadow: 0 5px 15px rgba(0,0,0,0.5); overflow: hidden; flex-shrink: 0; }
+        .metadata-artist { color: #fc7f03 !important; font-weight: bold; }
+        .metadata-separator { color: #ffffff !important; margin: 0 6px; }
+        .metadata-track { color: #00d4ff !important; font-weight: bold; }
+        .marquee-container { flex: 1; overflow: hidden; position: relative; display: flex; align-items: center; height: 20px; }
+        .marquee-text { display: inline-block; white-space: nowrap; position: absolute; animation: marqueeEffect 14s linear infinite; line-height: 20px; }
+        @keyframes marqueeEffect { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+        .footer-section { z-index: 10; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 2px; margin-bottom: 2px; flex-shrink: 0; }
+        .social-title { font-size: 8pt; color: #00d4ff !important; font-weight: bold; }
+        .social-icons { display: flex; justify-content: center; gap: 12px; }
+        .social-btn { width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); display: flex; align-items: center; justify-content: center; text-decoration: none; color: white; font-size: 16px; border: 1px solid rgba(255,255,255,0.05); transition: background 0.2s, transform 0.2s; }
+        .social-btn:hover { transform: translateY(-3px); }
+        .social-btn.facebook:hover { background: #1877f2; }
+        .social-btn.instagram:hover { background: #e1306c; }
+        .social-btn.tiktok:hover { background: #000000; }
+        .social-btn.youtube:hover { background: #ff0000; }
+        .social-btn.google-play:hover { background: #20e8c7; }
+        .social-btn.whatsapp:hover { background: #20e825; }
+        .copyright { font-size: 8pt; color: #00d4ff; line-height: 1.3; }
+        @media (max-height: 768px) and (min-width: 481px) {
+            .header-logo-img { max-height: 116px; }
+            .header-section { margin-bottom: -12px; }
+            .player-card { margin-top: -16px !important; }
+            .status-badge { padding: 8px 14px; min-height: 38px; margin-top: 4px; margin-bottom: 2px; }
+        }
+        @media (max-height: 660px) or (max-width: 480px) { .player-card, .status-badge { max-width: 340px; font-size: 8pt; } .player-card { height: 290px; } .header-logo-img { max-height: 96px; } .header-section { margin-bottom: -18px; } .play-btn { width: 55px; height: 55px; font-size: 20px; } .bars-container { height: 25px; } }
+    </style>
+</head>
+<body>
+
+    <div class="app-container" id="main-app">
+        <div class="header-section">
+            <img src="https://primerastereo.netlify.app/LOGO%202026.png" alt="Primera Stereo Radio Video Online" class="header-logo-img">
+        </div>
+
+        <div class="player-card art-mode" id="player-card">
+            <div id="album-art-bg" class="album-art-bg default-logo-mode"></div>
+            <div id="player-video-bg" class="player-video-bg"><div id="yt-player-element"></div></div>
+            <div class="hover-control" id="hover-control">
+                <div class="station-title">Primera Stereo</div>
+                <div class="station-subtitle">Radio Video Online</div>   
+                <div class="bars-container" id="radio-visualizer">
+                    <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                    <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                </div>
+                <button class="play-btn" id="play-btn"><i class="fas fa-play"></i></button>
+                <div class="volume-container">
+                    <span><i class="fas fa-volume-down volume-icon"></i></span>
+                    <input type="range" min="0" max="1" step="0.01" value="0.7" class="volume-slider" id="volume-slider">
+                    <span><i class="fas fa-volume-up volume-icon"></i></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="status-badge" id="status">
+            <i class="fas fa-broadcast-tower" id="status-icon"></i>
+            <div class="marquee-container"><span class="marquee-text" id="status-text">Sincronizando señal en vivo...</span></div>
+        </div>
+
+        <div class="footer-section">
+            <div id="banner-container" style="width: 100%; max-width: 440px; margin: 0 auto 0px auto; display: flex; flex-direction: column; align-items: center; padding: 0 0px;">
+                <div style="font-size: 12px; color: #fc7f03 !important; font-weight: bold; font-family: Verdana; letter-spacing: 1px; margin-bottom: 2px; text-transform: uppercase;">Tu Publicidad Aquí</div>
+                <a id="ad-link" href="https://api.whatsapp.com/send?phone=+5804127097429" target="_blank" rel="noopener noreferrer" style="width: 100%; display: block;">
+                    <img id="ad-banner" src="https://primerastereo.netlify.app/disponible3.jpg" alt="Tu Publicidad Aquí" style="width: 100%; height: 50px; object-fit: fill; border: 0; border-radius: 4px;">
+                </a>
+            </div>
+
+            
+            <div> <span style="margin-left: 5px;">
+                    <a href="https://primera-stereo.netlify.app/privacidad" style="color: #00d4ff; font-size: 8px; text-decoration: underline;" target="_blank" rel="noopener noreferrer">Política de Privacidad</a>
+                </span>
+            </div>
+
+            <div style="width: 100%;">
+                <p style="margin: 0px 0 0 0; color: #ff7b00; font-size: 10px; font-family: sans-serif; text-align: center;">Gracias por visitarnos!</p>
+                <div style="font-family: Arial, sans-serif; font-size: 10px; color: #00d4ff; margin-top: 2px; text-align: center;">
+                    Visitas: <span id="mi-contador" style="font-weight: bold; color: #ff7b00;">1,236,783</span>
+                </div>
+                <img src="https://counter7.optistats.ovh/private/contadorvisitasgratis.php?c=m3b8llx9qnmw761p4f9b8efb4899b82c" style="display:none;" alt="contador" onload="registrarVisita()">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const banners = [
+            { img: "https://primerastereoradiovideoonline.netlify.app/El%20Arca%20Grill.png", link: "https://instagram.com/elarcagrillunico" },
+            { img: "https://primerastereo.netlify.app/disponible2.jpg", link: "https://api.whatsapp.com/send?phone=+5804127097429" },
+            { img: "https://primerastereo.netlify.app/Alvacom%20Systems.jpg", link: "https://www.instagram.com/alvacomsystems" },
+            { img: "https://primerastereo.netlify.app/KINESIOLOGIA2.gif", link: "https://www.instagram.com/nely_alvarez" },
+            { img: "https://primerastereoprueba.netlify.app/Diseño sin título.gif", link: "https://www.en3d.io" },
+            { img: "https://primerastereo.netlify.app/EL%20PALADAR%20GRILL4.png", link: "https://wa.me/584241897086" },
+            { img: "https://primera-stereo.netlify.app/BANNER%20ELENA.png", link: "https://api.whatsapp.com/send?phone=+5804127102509" }
+        ];
+        let bIdx = 0;
+        let bannerInterval = null;
+
+        function updateBanners() {
+            if (banners.length > 0) {
+                document.getElementById('ad-banner').src = banners[bIdx].img;
+                document.getElementById('ad-link').href = banners[bIdx].link;
+                bIdx = (bIdx + 1) % banners.length;
+            }
+        }
+   
+        function registrarVisita() {
+            var visitasHistoricas = 1236783; 
+            var nuevasVisitas = parseInt(localStorage.getItem('visitas_nuevas') || 0, 10) + 1;
+            localStorage.setItem('visitas_nuevas', nuevasVisitas);
+            
+            var totalSuma = visitasHistoricas + nuevasVisitas;
+            document.getElementById('mi-contador').innerText = totalSuma.toLocaleString();
+            
+            updateBanners();
+            if (!bannerInterval) {
+                bannerInterval = setInterval(updateBanners, 10000);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const audioPlayer = new Audio();
+            const playBtn = document.getElementById('play-btn');
+            const volumeSlider = document.getElementById('volume-slider');
+            const statusText = document.getElementById('status-text');
+            const bars = document.querySelectorAll('#radio-visualizer .bar');
+            const albumArtBg = document.getElementById('album-art-bg');
+            const playerCard = document.getElementById('player-card');
+            const hoverControl = document.getElementById('hover-control');
+            const streamUrl = 'https://primerastereo.stream.laut.fm/primerastereo';
+            const metadataApiUrl = 'https://api.laut.fm/station/primerastereo/current_song';
+            const defaultLogoUrl = 'https://primerastereoradiovideoonline.netlify.app/portada3.png'; 
+            const CACHE_PREFIX = 'yt_v6_';
+            const MAX_CACHE_ENTRIES = 150;
+            const KEY_STATE_STORAGE = 'yt_key_state_v1';
+            
+            const YOUTUBE_API_KEYS = [
+                "AIzaSyBg2xTKCbe0ZTZzisnDFyb-c_Hw4J0kIv0", // Llave Proyecto 1(Actual)                
+                "AIzaSyC5I-kdRPJpEYPnVPDz4W6jHSTXsn7EMhk", // Llave Proyecto 2
+                "AIzaSyBTg0pMsfux7GqmreETKukD16O5Tl3iS4Q", // Llave Proyecto 3
+                "AIzaSyA-GK-3or7nxT9TdOtLgl9j6RVW2rqnWJ8", // Llave Proyecto 4
+                "AIzaSyBFqPSg8UPMCzw7K124nykiZQvnXrBzAAw", // Llave Proyecto 5
+                "AIzaSyAB4cpqKmQkp3by1pFrP_1k9lKHdBZpnWE", // Llave Proyecto 6
+                "AIzaSyBSs7Tt5NpjJW1179goZ90KHGDhAo0Fjj4", // Llave Proyecto 7
+                "AIzaSyAONHjBvbc2U-mXHXSK_gsJNHX4glVTLps", // Llave Proyecto 8
+                "AIzaSyDzqfVE-iNft7AdlDluuIdaLK-8o5s5H18", // Llave Proyecto 9
+                "AIzaSyDzh3gdntYvz8OY3nIuY58yhtv89EOeGJ8", // Llave Proyecto 10
+                "AIzaSyCxU2onHMctFbLj0UKLt-SHjw8V80bmGgg", // Llave Proyecto 11
+                "AIzaSyDtVkrxNt62ifQzOf_arUE6XwK6lAVZ4rs", // Llave Proyecto 12
+                "AIzaSyA7wsWPS20LXSGEpNhjYvSudC1Yq7bZMcc", // Llave Proyecto 13
+                "AIzaSyB587PR4Xec8bS3VpFu7si5lYZwYweyijQ"  // Llave Proyecto 14
+            ];
+
+            function getTodayTag() {
+                return new Date().toISOString().slice(0, 10);
+            }
+
+            function loadKeyIndex() {
+                try {
+                    const saved = JSON.parse(localStorage.getItem(KEY_STATE_STORAGE) || 'null');
+                    if (saved && saved.date === getTodayTag() && typeof saved.index === 'number') {
+                        return Math.max(0, Math.min(saved.index, YOUTUBE_API_KEYS.length));
+                    }
+                } catch (e) {}
+                return 0;
+            }
+
+            function saveKeyIndex(idx) {
+                try {
+                    localStorage.setItem(KEY_STATE_STORAGE, JSON.stringify({
+                        date: getTodayTag(),
+                        index: idx,
+                        updatedAt: Date.now()
+                    }));
+                } catch (e) {}
+            }
+
+            function cleanupVideoCache() {
+                try {
+                    const v6Keys = [];
+                    for (let i = localStorage.length - 1; i >= 0; i--) {
+                        const k = localStorage.key(i);
+                        if (!k) continue;
+                        if (k.startsWith('yt_v1_') || k.startsWith('yt_v2_') || k.startsWith('yt_v3_') || k.startsWith('yt_v4_') || k.startsWith('yt_v5_')) {
+                            localStorage.removeItem(k);
+                        } else if (k.startsWith(CACHE_PREFIX)) {
+                            v6Keys.push(k);
+                        }
+                    }
+                    if (v6Keys.length > MAX_CACHE_ENTRIES) {
+                        const excess = v6Keys.length - MAX_CACHE_ENTRIES;
+                        for (let i = 0; i < excess; i++) {
+                            localStorage.removeItem(v6Keys[i]);
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            cleanupVideoCache();
+            let currentKeyIndex = loadKeyIndex(); 
+            
+            let ytPlayer = null, isPlayerReady = false, currentArtistGlobal = "", currentTrackGlobal = "", isPlaying = false, visualizerInterval = null;
+            let estaBuscandoVideo = false;
+            let activeCacheKey = "";
+            let artSearchToken = 0;
+            
+            audioPlayer.src = streamUrl;
+            audioPlayer.volume = volumeSlider.value;
+            setArtBackground(defaultLogoUrl, true);
+
+            function setArtBackground(url, isDefaultLogo) {
+                albumArtBg.style.backgroundImage = `url('${url}')`;
+                if (isDefaultLogo) {
+                    albumArtBg.classList.add('default-logo-mode');
+                } else {
+                    albumArtBg.classList.remove('default-logo-mode');
+                }
+            }
+
+            const tag = document.createElement('script');
+            tag.src = "https://www.youtube.com/iframe_api";
+            const firstScriptTag = document.getElementsByTagName('script')[0];
+            firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+            window.onYouTubeIframeAPIReady = function() {
+                ytPlayer = new YT.Player('yt-player-element', {
+                    height: '100%', width: '100%', videoId: 'dQw4w9WgXcQ', 
+                    playerVars: { 'autoplay': 1, 'controls': 0, 'rel': 0, 'loop': 1, 'mute': 1, 'playsinline': 1, 'disablekb': 1, 'cc_load_policy': 0, 'iv_load_policy': 3, 'origin': window.location.origin },
+                    events: {
+                        'onReady': function(event) { event.target.mute(); isPlayerReady = true; if (currentTrackGlobal) { searchAndPlayVideo(currentTrackGlobal, currentArtistGlobal); } },
+                        'onError': function() { 
+                            console.warn("⚠️ Error detectado en el reproductor de YouTube.");
+                            isPlayerReady = true;
+                            if (activeCacheKey) {
+                                localStorage.removeItem(`${CACHE_PREFIX}${activeCacheKey}`);
+                                activeCacheKey = "";
+                            }
+                            fallbackToArtMode(currentTrackGlobal, currentArtistGlobal); 
+                        }
+                    }
+                });
+            };
+
+            function togglePlayback() {
+                if (isPlaying) {
+                    audioPlayer.pause();
+                    if (ytPlayer && ytPlayer.pauseVideo && playerCard.classList.contains('video-mode')) { try { ytPlayer.pauseVideo(); } catch(e){} }
+                    playBtn.innerHTML = '<i class="fas fa-play"></i>';
+                    stopVisualizer();
+                    isPlaying = false;
+                } else {
+                    audioPlayer.play().then(() => {
+                        if (ytPlayer && ytPlayer.playVideo && playerCard.classList.contains('video-mode')) { try { ytPlayer.playVideo(); } catch(e){} }
+                        playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                        startVisualizer();
+                        isPlaying = true;
+                    }).catch(err => { 
+                        console.warn("⚠️ Autoplay bloqueado:", err); 
+                    });
+                }
+            }
+            playBtn.addEventListener('click', togglePlayback);
+            volumeSlider.addEventListener('input', function() { audioPlayer.volume = this.value; });
+
+            function startVisualizer() {
+                clearInterval(visualizerInterval);
+                visualizerInterval = setInterval(() => {
+                    bars.forEach(bar => { if (isPlaying) { const height = Math.floor(Math.random() * 30) + 5; bar.style.height = `${height}px`; } });
+                }, 150);
+            }
+            function stopVisualizer() { clearInterval(visualizerInterval); bars.forEach(bar => bar.style.height = '5px'); }
+
+            function normalizeText(str) {
+                return (str || "")
+                    .toLowerCase()
+                    .normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "")
+                    .replace(/\(.*?\)|\[.*?\]/g, "")
+                    .replace(/[^a-z0-9\s]/g, " ")
+                    .replace(/\s+/g, " ")
+                    .trim();
+            }
+
+            function artistMatches(expectedArtist, candidateArtist) {
+                const exp = normalizeText(expectedArtist);
+                const cand = normalizeText(candidateArtist);
+                if (!exp) return true;
+                if (!cand) return false;
+                if (cand.includes(exp) || exp.includes(cand)) return true;
+                const expWords = exp.split(" ").filter(w => w.length > 2);
+                if (expWords.length === 0) return false;
+                return expWords.every(w => cand.includes(w));
+            }
+
+            function trackMatches(expectedTrack, candidateTrack) {
+                const exp = normalizeText(expectedTrack);
+                const cand = normalizeText(candidateTrack);
+                if (!exp) return true;
+                if (!cand) return false;
+                if (cand.includes(exp) || exp.includes(cand)) return true;
+                const expWords = exp.split(" ").filter(w => w.length > 2 && w !== "mix");
+                if (expWords.length === 0) return true;
+                return expWords.every(w => cand.includes(w));
+            }
+
+            function isOfficialVideoCandidate(item, cleanArtist) {
+                const rawTitle = (item.snippet && item.snippet.title) ? item.snippet.title : "";
+                const channelTitle = (item.snippet && item.snippet.channelTitle) ? item.snippet.channelTitle : "";
+                const titleUpper = rawTitle.toUpperCase();
+                const channelUpper = channelTitle.toUpperCase();
+
+                const hasOfficialTag =
+                    titleUpper.includes("OFFICIAL VIDEO") ||
+                    titleUpper.includes("VIDEO OFICIAL") ||
+                    titleUpper.includes("OFFICIAL MUSIC VIDEO") ||
+                    titleUpper.includes("VIDEOCLIP") ||
+                    titleUpper.includes("VIDEO CLIP") ||
+                    /\bM\/V\b/.test(titleUpper) ||
+                    /\bMV\b/.test(titleUpper);
+
+                const hasOfficialChannel =
+                    channelUpper.includes("OFFICIAL") ||
+                    channelUpper.includes("OFICIAL") ||
+                    channelUpper.includes("VEVO") ||
+                    channelUpper.includes("MUSIC") ||
+                    channelUpper.includes("RECORDS") ||
+                    artistMatches(cleanArtist, channelTitle);
+
+                return hasOfficialTag || hasOfficialChannel;
+            }
+
+            function jsonpRequest(url, callbackParamName) {
+                return new Promise((resolve, reject) => {
+                    const cbName = "ps_jsonp_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+                    const script = document.createElement('script');
+                    let finished = false;
+
+                    const cleanup = () => {
+                        if (script.parentNode) script.parentNode.removeChild(script);
+                        try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+                    };
+
+                    const timer = setTimeout(() => {
+                        if (finished) return;
+                        finished = true;
+                        cleanup();
+                        reject(new Error("Timeout JSONP"));
+                    }, 5000);
+
+                    window[cbName] = function(data) {
+                        if (finished) return;
+                        finished = true;
+                        clearTimeout(timer);
+                        cleanup();
+                        resolve(data);
+                    };
+
+                    script.onerror = function() {
+                        if (finished) return;
+                        finished = true;
+                        clearTimeout(timer);
+                        cleanup();
+                        reject(new Error("Error JSONP"));
+                    };
+
+                    const sep = url.includes('?') ? '&' : '?';
+                    script.src = `${url}${sep}${callbackParamName}=${cbName}`;
+                    document.body.appendChild(script);
+                });
+            }
+
+            function applyArtUrl(url, token) {
+                return new Promise((resolve) => {
+                    if (!url || token !== artSearchToken) { resolve(false); return; }
+                    const tester = new Image();
+                    tester.onload = function() {
+                        if (token !== artSearchToken) { resolve(false); return; }
+                        setArtBackground(url, false);
+                        resolve(true);
+                    };
+                    tester.onerror = function() { resolve(false); };
+                    tester.src = url;
+                });
+            }
+
+            async function getAlbumArtCascade(track, artist) {
+                const token = ++artSearchToken;
+                setArtBackground(defaultLogoUrl, true);
+
+                const cleanTrack = (track || "").replace(/\(.*?\)/g, "").replace(/\[.*?\]/g, "").trim();
+                const cleanArtist = (artist || "").replace(/\(.*?\)/g, "").replace(/\[.*?\]/g, "").trim();
+                if (!cleanTrack || !cleanArtist || cleanArtist.toUpperCase().includes("PRIMERA STEREO")) {
+                    return;
+                }
+
+                // Fuente 1: iTunes (canción exacta con verificación estricta de artista y título)
+                try {
+                    const itunesSongUrl = `https://itunes.apple.com/search?term=${encodeURIComponent(cleanArtist + " " + cleanTrack)}&media=music&entity=song&limit=6`;
+                    const dataSong = await jsonpRequest(itunesSongUrl, "callback");
+                    if (token !== artSearchToken) return;
+                    if (dataSong && Array.isArray(dataSong.results)) {
+                        const match = dataSong.results.find(r => r.artworkUrl100 && artistMatches(cleanArtist, r.artistName) && trackMatches(cleanTrack, r.trackName));
+                        if (match) {
+                            const artUrl = match.artworkUrl100.replace('100x100bb.jpg', '600x600bb.jpg');
+                            if (await applyArtUrl(artUrl, token)) return;
+                        }
+                    }
+                } catch (e) {}
+
+                if (token !== artSearchToken) return;
+
+                // Fuente 2: iTunes (álbum coincidente con artista y título)
+                try {
+                    const itunesAlbumUrl = `https://itunes.apple.com/search?term=${encodeURIComponent(cleanArtist + " " + cleanTrack)}&media=music&entity=album&limit=6`;
+                    const dataAlbum = await jsonpRequest(itunesAlbumUrl, "callback");
+                    if (token !== artSearchToken) return;
+                    if (dataAlbum && Array.isArray(dataAlbum.results)) {
+                        const matchAlbum = dataAlbum.results.find(r => r.artworkUrl100 && artistMatches(cleanArtist, r.artistName) && trackMatches(cleanTrack, r.collectionName));
+                        if (matchAlbum) {
+                            const artUrl = matchAlbum.artworkUrl100.replace('100x100bb.jpg', '600x600bb.jpg');
+                            if (await applyArtUrl(artUrl, token)) return;
+                        }
+                    }
+                } catch (e) {}
+
+                if (token !== artSearchToken) return;
+
+                // Fuente 3: Deezer API pública (JSONP con verificación estricta de artista y título)
+                try {
+                    const dzQuery = `artist:"${cleanArtist}" track:"${cleanTrack}"`;
+                    const dzUrl = `https://api.deezer.com/search?q=${encodeURIComponent(dzQuery)}&limit=6&output=jsonp`;
+                    const dzData = await jsonpRequest(dzUrl, "callback");
+                    if (token !== artSearchToken) return;
+                    if (dzData && Array.isArray(dzData.data) && dzData.data.length > 0) {
+                        const dzMatch = dzData.data.find(item => item.album && (item.album.cover_xl || item.album.cover_big) && item.artist && artistMatches(cleanArtist, item.artist.name) && trackMatches(cleanTrack, item.title));
+                        const dzCover = dzMatch && dzMatch.album ? (dzMatch.album.cover_xl || dzMatch.album.cover_big || dzMatch.album.cover_medium) : "";
+                        if (await applyArtUrl(dzCover, token)) return;
+                    }
+                } catch (e) {}
+
+                // Última opción: Logo oficial de Primera Stereo (evita carátulas que no correspondan)
+                if (token === artSearchToken) {
+                    setArtBackground(defaultLogoUrl, true);
+                }
+            }
+
+            async function searchYoutubeCandidate(queryText, cleanArtist, cleanTrack) {
+                while (currentKeyIndex < YOUTUBE_API_KEYS.length) {
+                    const activeKey = YOUTUBE_API_KEYS[currentKeyIndex];
+                    const searchUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=10&q=${encodeURIComponent(queryText)}&type=video&videoEmbeddable=true&key=${activeKey}`;
+                    const response = await fetch(searchUrl);
+
+                    if (response.status === 403 || response.status === 429) {
+                        console.warn(`⚠️ Llave Proyecto ${currentKeyIndex + 1} agotada. Rotando...`);
+                        currentKeyIndex++;
+                        saveKeyIndex(currentKeyIndex);
+                        continue;
+                    }
+
+                    const data = await response.json();
+                    const items = Array.isArray(data.items) ? data.items : [];
+
+                    const validVideos = items.filter(item => {
+                        const rawTitle = item.snippet.title || "";
+                        const title = rawTitle.toUpperCase();
+                        const channelTitle = (item.snippet.channelTitle || "");
+                        const isBlockedType =
+                            /\bCOVER\b/.test(title) ||
+                            /\bKARAOKE\b/.test(title) ||
+                            /\bLYRICS?\b/.test(title) ||
+                            /\bLETRA\b/.test(title) ||
+                            /\bSUBTITLES?\b/.test(title) ||
+                            /\bSUBTITULADO\b/.test(title) ||
+                            /\bSING ALONG\b/.test(title) ||
+                            /\bREACCION(ES)?\b/.test(title) ||
+                            /\bREACCIÓN\b/.test(title) ||
+                            /\bREACTION\b/.test(title) ||
+                            /\bTUTORIAL\b/.test(title) ||
+                            /\bINSTRUMENTAL\b/.test(title) ||
+                            /\bLIVE\b/.test(title) ||
+                            /\bEN VIVO\b/.test(title) ||
+                            /\bENVIVO\b/.test(title) ||
+                            /\bAUDIO\b/.test(title) ||
+                            /\bMEGA JAM\b/.test(title) ||
+                            /\bZUMBA\b/.test(title) ||
+                            /\bSALSATION\b/.test(title);
+                        const matchesArtist = artistMatches(cleanArtist, rawTitle) || artistMatches(cleanArtist, channelTitle);
+                        const matchesSong = trackMatches(cleanTrack, rawTitle);
+                        return !isBlockedType && matchesArtist && matchesSong && isOfficialVideoCandidate(item, cleanArtist);
+                    });
+
+                    const officialFirst = validVideos.find(v => {
+                        const t = (v.snippet.title || "").toUpperCase();
+                        return t.includes("OFFICIAL VIDEO") || t.includes("VIDEO OFICIAL") || t.includes("OFFICIAL MUSIC VIDEO") || t.includes("VIDEOCLIP") || /\bM\/V\b/.test(t) || /\bMV\b/.test(t);
+                    });
+
+                    return { exhausted: false, video: officialFirst || validVideos[0] || null };
+                }
+
+                return { exhausted: true, video: null };
+            }
+
+            async function searchAndPlayVideo(track, artist) {
+                const trackUpper = (track || "").toUpperCase();
+                const artistUpper = (artist || "").toUpperCase();
+
+                if (!track || trackUpper.includes("PRIMERA STEREO") || artistUpper.includes("PRIMERA STEREO") || trackUpper.includes("JINGLE")) {
+                    artSearchToken++;
+                    if (ytPlayer && ytPlayer.stopVideo) { try { ytPlayer.stopVideo(); } catch(e){} }
+                    setArtBackground(defaultLogoUrl, true);
+                    playerCard.classList.remove('video-mode');
+                    playerCard.classList.add('art-mode');
+                    hoverControl.classList.remove('controls-hidden');
+                    return;
+                }
+
+                if (estaBuscandoVideo) return;
+                estaBuscandoVideo = true;
+
+                let resolvedArtist = (artist || "").replace(/\(.*?\)/g, "").replace(/\[.*?\]/g, "").trim();
+                let resolvedTrack = (track || "").replace(/\(.*?\)/g, "").replace(/\[.*?\]/g, "").trim();
+
+                if (!resolvedArtist && resolvedTrack.includes(" - ")) {
+                    const parts = resolvedTrack.split(" - ");
+                    resolvedArtist = parts[0].trim();
+                    resolvedTrack = parts.slice(1).join(" - ").trim();
+                }
+
+                const normalizedSignature = normalizeText(`${resolvedArtist} ${resolvedTrack}`);
+                const cacheKey = btoa(unescape(encodeURIComponent(normalizedSignature))); 
+                activeCacheKey = cacheKey;
+                const cachedVideoId = localStorage.getItem(`${CACHE_PREFIX}${cacheKey}`);
+                
+                if (cachedVideoId) {
+                    console.log("Video recuperado del caché v6 (0 cuota consumida):", cachedVideoId);
+                    executeVideoLoad(cachedVideoId, resolvedTrack, resolvedArtist);
+                    estaBuscandoVideo = false; 
+                    return;
+                }
+
+                currentKeyIndex = loadKeyIndex();
+                console.log("🔍 Canción nueva. Buscando video oficial en YouTube con Llave Índice: " + currentKeyIndex);
+
+                try {
+                    const query = resolvedArtist
+                        ? `${resolvedArtist} ${resolvedTrack} official video`
+                        : `${resolvedTrack} official video`;
+                    const result = await searchYoutubeCandidate(query, resolvedArtist, resolvedTrack);
+
+                    if (result.exhausted) {
+                        console.error("Todas las API Keys del rotador se han agotado hoy.");
+                        fallbackToArtMode(resolvedTrack, resolvedArtist);
+                        estaBuscandoVideo = false;
+                        return;
+                    }
+
+                    if (result.video) {
+                        try {
+                            localStorage.setItem(`${CACHE_PREFIX}${cacheKey}`, result.video.id.videoId);
+                        } catch (e) {
+                            cleanupVideoCache();
+                        }
+                        executeVideoLoad(result.video.id.videoId, resolvedTrack, resolvedArtist);
+                    } else {
+                        fallbackToArtMode(resolvedTrack, resolvedArtist);
+                    }
+                } catch (error) {
+                    fallbackToArtMode(resolvedTrack, resolvedArtist);
+                } finally {
+                    estaBuscandoVideo = false;
+                }
+            }
+
+            function fallbackToArtMode(track, artist) {
+                playerCard.classList.remove('video-mode');
+                playerCard.classList.add('art-mode');
+                hoverControl.classList.remove('controls-hidden');
+                if (track && artist) {
+                    getAlbumArtCascade(track, artist);
+                } else {
+                    setArtBackground(defaultLogoUrl, true);
+                }
+            }
+
+            function applyVideoTransform() {
+                const frame = document.querySelector('#player-video-bg iframe') || (ytPlayer && ytPlayer.getIframe ? ytPlayer.getIframe() : null);
+                if (frame) {
+                    frame.style.setProperty('transform', 'scale(1.30)', 'important');
+                    frame.style.setProperty('transform-origin', 'center center', 'important');
+                }
+            }
+
+            function executeVideoLoad(videoId, track, artist) {
+                if (!isPlayerReady || !ytPlayer) {
+                    fallbackToArtMode(track, artist);
+                    return;
+                }
+                try {
+                    ytPlayer.loadVideoById({ videoId: videoId, startSeconds: 0 });
+                    try { ytPlayer.mute(); } catch(e){}
+                    applyVideoTransform();
+                    setTimeout(applyVideoTransform, 250);
+                    playerCard.classList.remove('art-mode');
+                    playerCard.classList.add('video-mode');
+                    hoverControl.classList.add('controls-hidden'); 
+                } catch (err) {
+                    fallbackToArtMode(track, artist);
+                }
+            }
+            
+            async function updateMetadata() {
+                try {
+                    const response = await fetch(metadataApiUrl + '?t=' + new Date().getTime(), { cache: 'no-store' });
+                    const data = await response.json();
+                    if (data && data.title) {
+                        const currentTrack = data.title;
+                        const currentArtist = (data.artist && data.artist.name) ? data.artist.name : 'PRIMERA STEREO';
+                        statusText.innerHTML = `<span class='metadata-artist'>${currentArtist}</span> - <span class='metadata-track'>${currentTrack}</span>`;
+                        if (currentArtist !== currentArtistGlobal || currentTrack !== currentTrackGlobal) {
+                            currentArtistGlobal = currentArtist; currentTrackGlobal = currentTrack;
+                            
+                            if (ytPlayer && ytPlayer.stopVideo) {
+                                try { ytPlayer.stopVideo(); } catch(e){}
+                            }
+                            playerCard.classList.remove('video-mode');
+                            playerCard.classList.add('art-mode');
+                            hoverControl.classList.remove('controls-hidden');
+                            setArtBackground(defaultLogoUrl, true);
+                            searchAndPlayVideo(currentTrack, currentArtist);
+                        }
+                    }
+                } catch (error) { console.error(error); }
+            }
+            updateMetadata();
+            setInterval(updateMetadata, 5000);
+
+            setTimeout(() => {
+                if (!isPlaying) {
+                    togglePlayback();
+                }
+            }, 2000);
+
+            ['click', 'touchstart', 'keydown'].forEach(evt => {
+                window.addEventListener(evt, () => {
+                    if (!isPlaying) {
+                        togglePlayback();
+                    }
+                }, { once: true });
+            });
+
+            playerCard.addEventListener('touchstart', function() {
+                playerCard.classList.add('touch-active');
+                setTimeout(() => playerCard.classList.remove('touch-active'), 4000);
+            }, { passive: true });
+        });
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => console.log('PWA Primera Stereo lista'))
+                    .catch(err => console.error('Error SW:', err));
+            });
+        }
+    </script>
+
+</body>
+</html>
