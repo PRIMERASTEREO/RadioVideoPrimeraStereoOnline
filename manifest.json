@@ -1,24 +1,31 @@
 {
   "name": "PRIMERA STEREO 📻 RADIO VIDEO ONLINE",
   "short_name": "PRIMERA STEREO",
-  "description": "\"¡Que La Música no pare de sonar! En PRIMERA STEREO Radio Video Online estamos 100% disponibles para acompañarte con los mejores éxitos y una interfaz que te va a encantar. Entra en nuestras redes sociales y conéctate con nosotros en un solo clic. \" Escúchanos en cualquier lugar y mantén el control total de tu música con nuestro reproductor interactivo. Artista y canción Video en pantalla. Banners publicitarios. Enlaces directos a nuestras redes. Escucha aquí: https://primerastereo.netlify.app https://radioprimerastereo.netlify.app ¿Ya tienes la app de PRIMERA STEREO Radio Video Online?",
+  "description": "¡Que La Música no pare de sonar! En PRIMERA STEREO Radio Video Online estamos 100% disponibles para acompañarte con los mejores éxitos y una interfaz que te va a encantar. Entra en nuestras redes sociales y conéctate con nosotros en un solo clic. Escúchanos en cualquier lugar y mantén el control total de tu música con nuestro reproductor interactivo. Artista y canción. Video en pantalla. Banners publicitarios. Enlaces directos a nuestras redes. ¿Ya tienes la app de PRIMERA STEREO Radio Video Online?",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#000000",
   "theme_color": "#0a0e1c",
   "icons": [
     {
-      "src": "https://primerastereoradiovideoonline.netlify.app/portada3.png",
+      "src": "/icon-192.png",
       "sizes": "192x192",
-      "type": "image/jpg",
-      "purpose": "any maskable"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "https://primerastereoradiovideoonline.netlify.app/portada3.png",
+      "src": "/icon-512.png",
       "sizes": "512x512",
-      "type": "image/jpg",
-      "purpose": "any maskable"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
