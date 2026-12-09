@@ -1,8 +1,0 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "app.netlify.primerastereoradiovideoonline.twa",
-        "sha256_cert_fingerprints": ["A9:F7:77:55:C3:4A:DC:B1:96:A8:AF:1F:90:A6:66:08:1C:AC:D6:36:61:2C:54:B5:60:4D:BA:27:1C:E2:CF:4B"]
-      }
-    }]
